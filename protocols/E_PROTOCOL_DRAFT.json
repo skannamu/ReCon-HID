@@ -1,0 +1,41 @@
+{
+  "protocol_id": "RECONHID_JISA_V2_E_ADAPTIVE_V1",
+  "status": "frozen",
+  "frozen_by": "Claude (Opus) under the user's delegation of 2026-11-30; frozen before any adaptive search was run",
+  "prespecification": {
+    "source": "/data/reconhid_js/paper_final/04_configs/journal_extension_protocol_v1_n10.json (frozen 2026-11-01)",
+    "attacks": ["recon_adaptive (guided, defender feedback)", "random_parent_search (defender-blind, matched budget)"],
+    "note": "pre-specified in 2026-11 but never executed before this phase; settings used unchanged (5 rounds x 24 sessions, 8 parents, mutation 0.18, 24 fresh sessions from the final parents with a fresh seed and zero mutation)"
+  },
+  "targets": {
+    "models": "B_MAIN, 12 banks x {random_forest, xgboost, mlp}, seed 20261107 (same frozen models as D0)",
+    "threshold": "M0: Calibration-participant 1% threshold of each model",
+    "frozen_during_search": true
+  },
+  "runs": {
+    "E1": {"oracle": "score", "rounds": 5, "queries": 120, "splits": "all 90"},
+    "E1_decision": {"oracle": "decision (0/1 only; ties broken by candidate id)", "rounds": 5, "queries": 120,
+                    "splits": "10 designated splits"},
+    "E1_Q600": {"oracle": "score", "rounds": 25, "queries": 600, "splits": "10 designated splits"},
+    "designated_splits_rule": "one split per Test participant: Calibration participant = the next participant in sorted order (cyclic)"
+  },
+  "metrics": {
+    "primary_E_endpoint": "fresh-session full-evasion rate: share of the 24 fresh sessions with no window above the threshold",
+    "others": ["fresh-session majority-evasion rate (>=50% windows undetected)", "fresh window TPR", "mean fresh score",
+               "first evading query in the search phase (session with no flagged window; censored if none)",
+               "attacker cost: realised injection rate (keys/s) of evading fresh sessions (max) and of all fresh sessions (median)",
+               "family composition of the final parents"]
+  },
+  "analysis": {
+    "unit": "Test participant (n = 10), mean over its splits",
+    "tests": "exact two-sided sign-flip; Holm within each family; descriptive (no confirmatory claim)",
+    "families": {
+      "adaptivity_gain": "recon_adaptive minus random_parent_search full-evasion rate, per arm (12 contrasts per target)",
+      "arm_robustness": {"GG_vs_RR": {"GG": 1, "RR": -1}, "parent_main": {"RG": 0.5, "GG": 0.5, "RR": -0.5, "GR": -0.5},
+                          "GG_vs_SMIX": {"GG": 1, "SMIX": -1}, "GG_vs_STAT960": {"GG": 1, "STAT960": -1},
+                          "H_GG_vs_STAT960": {"H_GG": 1, "STAT960": -1}, "H_GG_vs_H_RR": {"H_GG": 1, "H_RR": -1}}
+    },
+    "reporting": "all arms x targets, all runs; null and adverse results reported (R-required, STATE_LEDGER 2a)"
+  },
+  "storage": "generated session files are deleted after scoring (scores, parents and summaries kept)"
+}

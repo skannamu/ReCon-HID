@@ -1,0 +1,296 @@
+[
+ {
+  "session_code": "P3_DISTRIBUTION_MIMIC_01",
+  "profile": "DISTRIBUTION_MIMIC",
+  "path": "/data/reconhid_js/paper_readiness/phase3_formal_batch_v1/DISTRIBUTION_MIMIC/P3_DISTRIBUTION_MIMIC_01/host_audit/physical_window.csv",
+  "sha256": "63aa7a3f8bc92829e1fb3cd7273dd9731b9baa03f704705873a9cce24b472034"
+ },
+ {
+  "session_code": "P3_DISTRIBUTION_MIMIC_02",
+  "profile": "DISTRIBUTION_MIMIC",
+  "path": "/data/reconhid_js/paper_readiness/phase3_formal_batch_v1/DISTRIBUTION_MIMIC/P3_DISTRIBUTION_MIMIC_02/host_audit/physical_window.csv",
+  "sha256": "fbed828e2906c7c48cc51a7e7e519b3612d9e5c9bdd003a211a2721af45537e6"
+ },
+ {
+  "session_code": "P3_DISTRIBUTION_MIMIC_03",
+  "profile": "DISTRIBUTION_MIMIC",
+  "path": "/data/reconhid_js/paper_readiness/phase3_formal_batch_v1/DISTRIBUTION_MIMIC/P3_DISTRIBUTION_MIMIC_03/host_audit/physical_window.csv",
+  "sha256": "22121462d3db3f777a9deed595010dc82dfffe13a7ab967ce52ac055751384c2"
+ },
+ {
+  "session_code": "P3_DISTRIBUTION_MIMIC_04",
+  "profile": "DISTRIBUTION_MIMIC",
+  "path": "/data/reconhid_js/paper_readiness/phase3_formal_batch_v1/DISTRIBUTION_MIMIC/P3_DISTRIBUTION_MIMIC_04/host_audit/physical_window.csv",
+  "sha256": "a5c7308446dc6c6398adf494584e678fa26968b55382b928d007baa008e6f6c9"
+ },
+ {
+  "session_code": "P3_DISTRIBUTION_MIMIC_05",
+  "profile": "DISTRIBUTION_MIMIC",
+  "path": "/data/reconhid_js/paper_readiness/phase3_formal_batch_v1/DISTRIBUTION_MIMIC/P3_DISTRIBUTION_MIMIC_05/host_audit/physical_window.csv",
+  "sha256": "2648f6c5b4809d8e91e2851e23ab7341b303b120890161476a92738880f0bdcd"
+ },
+ {
+  "session_code": "P3_DISTRIBUTION_MIMIC_06",
+  "profile": "DISTRIBUTION_MIMIC",
+  "path": "/data/reconhid_js/paper_readiness/phase3_formal_batch_v1/DISTRIBUTION_MIMIC/P3_DISTRIBUTION_MIMIC_06/host_audit/physical_window.csv",
+  "sha256": "41fb44ad1a2c7d2f76f248d6556ca9c3f43a5be06a1a57688a2c9331f92006fb"
+ },
+ {
+  "session_code": "P3_DISTRIBUTION_MIMIC_07",
+  "profile": "DISTRIBUTION_MIMIC",
+  "path": "/data/reconhid_js/paper_readiness/phase3_formal_batch_v1/DISTRIBUTION_MIMIC/P3_DISTRIBUTION_MIMIC_07/host_audit/physical_window.csv",
+  "sha256": "22080cd1e5e758b07e9dad016c62a581550298191d9e67bfa3af83370eb5efd5"
+ },
+ {
+  "session_code": "P3_DISTRIBUTION_MIMIC_08",
+  "profile": "DISTRIBUTION_MIMIC",
+  "path": "/data/reconhid_js/paper_readiness/phase3_formal_batch_v1/DISTRIBUTION_MIMIC/P3_DISTRIBUTION_MIMIC_08/host_audit/physical_window.csv",
+  "sha256": "e158106367f566d03ce7ec63eb6f76e346a14cbd7b330ccac5d5912c65577999"
+ },
+ {
+  "session_code": "P3_DISTRIBUTION_MIMIC_09",
+  "profile": "DISTRIBUTION_MIMIC",
+  "path": "/data/reconhid_js/paper_readiness/phase3_formal_batch_v1/DISTRIBUTION_MIMIC/P3_DISTRIBUTION_MIMIC_09/host_audit/physical_window.csv",
+  "sha256": "2412571248bfebc56cd590c35d67e5fb10e0b8d96e766bde290f1ce36403713e"
+ },
+ {
+  "session_code": "P3_DISTRIBUTION_MIMIC_10",
+  "profile": "DISTRIBUTION_MIMIC",
+  "path": "/data/reconhid_js/paper_readiness/phase3_formal_batch_v1/DISTRIBUTION_MIMIC/P3_DISTRIBUTION_MIMIC_10/host_audit/physical_window.csv",
+  "sha256": "2c663f8f9c5fdd9298102f8443fb12c6dfafdbc96375dadac2d52a41bdf01b1f"
+ },
+ {
+  "session_code": "P3_FIXED_01",
+  "profile": "FIXED",
+  "path": "/data/reconhid_js/paper_readiness/phase3_formal_batch_v1/FIXED/P3_FIXED_01/host_audit/physical_window.csv",
+  "sha256": "324ae07bc3a4657138af5455ef7ea7bb2f93d9a6d0927e89f29e82ec903fb93a"
+ },
+ {
+  "session_code": "P3_FIXED_02",
+  "profile": "FIXED",
+  "path": "/data/reconhid_js/paper_readiness/phase3_formal_batch_v1/FIXED/P3_FIXED_02/host_audit/physical_window.csv",
+  "sha256": "bf2b09bf02e8d59a1812022163087e2b0ab97c5260b7aee2a18e070d821be276"
+ },
+ {
+  "session_code": "P3_FIXED_03",
+  "profile": "FIXED",
+  "path": "/data/reconhid_js/paper_readiness/phase3_formal_batch_v1/FIXED/P3_FIXED_03/host_audit/physical_window.csv",
+  "sha256": "af484f309e0b2d10ed2dc9c8344ef37f688514f35d7acb8ef8f2e944ffea53ff"
+ },
+ {
+  "session_code": "P3_FIXED_04",
+  "profile": "FIXED",
+  "path": "/data/reconhid_js/paper_readiness/phase3_formal_batch_v1/FIXED/P3_FIXED_04/host_audit/physical_window.csv",
+  "sha256": "4f8654bc80fc9703405adb769aba35425f88d8cc7f004bb62fd12bf809c61592"
+ },
+ {
+  "session_code": "P3_FIXED_05",
+  "profile": "FIXED",
+  "path": "/data/reconhid_js/paper_readiness/phase3_formal_batch_v1/FIXED/P3_FIXED_05/host_audit/physical_window.csv",
+  "sha256": "c143755d343cddfcc22a90bbe4e77581327d17fb81bf5c161223a0cb70f9f1b1"
+ },
+ {
+  "session_code": "P3_FIXED_06",
+  "profile": "FIXED",
+  "path": "/data/reconhid_js/paper_readiness/phase3_formal_batch_v1/FIXED/P3_FIXED_06/host_audit/physical_window.csv",
+  "sha256": "b24e116bd2c77fd1f9cc9979d7839674b325110b1984ef2967932ba0f89d2139"
+ },
+ {
+  "session_code": "P3_FIXED_07",
+  "profile": "FIXED",
+  "path": "/data/reconhid_js/paper_readiness/phase3_formal_batch_v1/FIXED/P3_FIXED_07/host_audit/physical_window.csv",
+  "sha256": "94aa94b24ab922d02a6b341f5a3a8707b1e94f76ec5562af0f01c94229f13988"
+ },
+ {
+  "session_code": "P3_FIXED_08",
+  "profile": "FIXED",
+  "path": "/data/reconhid_js/paper_readiness/phase3_formal_batch_v1/FIXED/P3_FIXED_08/host_audit/physical_window.csv",
+  "sha256": "fea1a59fdda19eb280047a2394cc6b376bfae57e5233034303bba40911fc91e2"
+ },
+ {
+  "session_code": "P3_FIXED_09",
+  "profile": "FIXED",
+  "path": "/data/reconhid_js/paper_readiness/phase3_formal_batch_v1/FIXED/P3_FIXED_09/host_audit/physical_window.csv",
+  "sha256": "699e0eddc8859001323326a54edefc3648aa41d36b7ed855f144ae9bb4cfde1c"
+ },
+ {
+  "session_code": "P3_FIXED_10",
+  "profile": "FIXED",
+  "path": "/data/reconhid_js/paper_readiness/phase3_formal_batch_v1/FIXED/P3_FIXED_10/host_audit/physical_window.csv",
+  "sha256": "11a50862cd9d1f5657a7d26f243387e1b6540ab06ef10e49c74df2be4d72a40a"
+ },
+ {
+  "session_code": "P3_RANDOM_JITTER_01",
+  "profile": "RANDOM_JITTER",
+  "path": "/data/reconhid_js/paper_readiness/phase3_formal_batch_v1/RANDOM_JITTER/P3_RANDOM_JITTER_01/host_audit/physical_window.csv",
+  "sha256": "ae35859a2b1f77a6fc37d7411a195758cb2d90e8baffdb692ae5d6f3870b6512"
+ },
+ {
+  "session_code": "P3_RANDOM_JITTER_02",
+  "profile": "RANDOM_JITTER",
+  "path": "/data/reconhid_js/paper_readiness/phase3_formal_batch_v1/RANDOM_JITTER/P3_RANDOM_JITTER_02/host_audit/physical_window.csv",
+  "sha256": "69d1faceb3f1760a9d1a098f18bf5f8cc6a7ebde7d8c83cf121bafb71830e490"
+ },
+ {
+  "session_code": "P3_RANDOM_JITTER_03",
+  "profile": "RANDOM_JITTER",
+  "path": "/data/reconhid_js/paper_readiness/phase3_formal_batch_v1/RANDOM_JITTER/P3_RANDOM_JITTER_03/host_audit/physical_window.csv",
+  "sha256": "a352e304e01742559da6a124537fbb11b00202f4766e9170290fa28532f1bf1a"
+ },
+ {
+  "session_code": "P3_RANDOM_JITTER_04",
+  "profile": "RANDOM_JITTER",
+  "path": "/data/reconhid_js/paper_readiness/phase3_formal_batch_v1/RANDOM_JITTER/P3_RANDOM_JITTER_04/host_audit/physical_window.csv",
+  "sha256": "61e4d96baa11e7bc561387dfd5a0f6b5ac3acddd8741a814501d39d018de39b1"
+ },
+ {
+  "session_code": "P3_RANDOM_JITTER_05",
+  "profile": "RANDOM_JITTER",
+  "path": "/data/reconhid_js/paper_readiness/phase3_formal_batch_v1/RANDOM_JITTER/P3_RANDOM_JITTER_05/host_audit/physical_window.csv",
+  "sha256": "18a884cbc519b92d539dfccd5af20715da03362c92164850bf738a04dbfe3449"
+ },
+ {
+  "session_code": "P3_RANDOM_JITTER_06",
+  "profile": "RANDOM_JITTER",
+  "path": "/data/reconhid_js/paper_readiness/phase3_formal_batch_v1/RANDOM_JITTER/P3_RANDOM_JITTER_06/host_audit/physical_window.csv",
+  "sha256": "165ae9740628dbfafc8fbccd6340bcc6f59704b7d85f63bbbd331f926289e220"
+ },
+ {
+  "session_code": "P3_RANDOM_JITTER_07",
+  "profile": "RANDOM_JITTER",
+  "path": "/data/reconhid_js/paper_readiness/phase3_formal_batch_v1/RANDOM_JITTER/P3_RANDOM_JITTER_07/host_audit/physical_window.csv",
+  "sha256": "573e632232e163a6f808c60d6766dbadcf9cf1729ab0d8178f7b86d8e79233a9"
+ },
+ {
+  "session_code": "P3_RANDOM_JITTER_08",
+  "profile": "RANDOM_JITTER",
+  "path": "/data/reconhid_js/paper_readiness/phase3_formal_batch_v1/RANDOM_JITTER/P3_RANDOM_JITTER_08/host_audit/physical_window.csv",
+  "sha256": "31881a11f3cfaf2ac8b6bd1dceea4fff154e317b4ebb2b037812d28a2ae3945e"
+ },
+ {
+  "session_code": "P3_RANDOM_JITTER_09",
+  "profile": "RANDOM_JITTER",
+  "path": "/data/reconhid_js/paper_readiness/phase3_formal_batch_v1/RANDOM_JITTER/P3_RANDOM_JITTER_09/host_audit/physical_window.csv",
+  "sha256": "320cc4b1e252d524f510ae859f9fd354e01cd4388d33c17e654fc23c09db1dbd"
+ },
+ {
+  "session_code": "P3_RANDOM_JITTER_10",
+  "profile": "RANDOM_JITTER",
+  "path": "/data/reconhid_js/paper_readiness/phase3_formal_batch_v1/RANDOM_JITTER/P3_RANDOM_JITTER_10/host_audit/physical_window.csv",
+  "sha256": "1de4166a13947e3cfb1a5de93a4c2805c349c58436a2c617ba2af1d2f9104c1e"
+ },
+ {
+  "session_code": "P3_STRUCTURED_MIMIC_01",
+  "profile": "STRUCTURED_MIMIC",
+  "path": "/data/reconhid_js/paper_readiness/phase3_formal_batch_v1/STRUCTURED_MIMIC/P3_STRUCTURED_MIMIC_01/host_audit/physical_window.csv",
+  "sha256": "03b65e732f33dc7280253fa5ccb1f386c8d62ae2304178d382bce0abfb8f7589"
+ },
+ {
+  "session_code": "P3_STRUCTURED_MIMIC_02",
+  "profile": "STRUCTURED_MIMIC",
+  "path": "/data/reconhid_js/paper_readiness/phase3_formal_batch_v1/STRUCTURED_MIMIC/P3_STRUCTURED_MIMIC_02/host_audit/physical_window.csv",
+  "sha256": "6a40c7980b5ba7709b9bcb8b997033d0ae1213e3fd85a8525ff7788b4a4cae0b"
+ },
+ {
+  "session_code": "P3_STRUCTURED_MIMIC_03",
+  "profile": "STRUCTURED_MIMIC",
+  "path": "/data/reconhid_js/paper_readiness/phase3_formal_batch_v1/STRUCTURED_MIMIC/P3_STRUCTURED_MIMIC_03/host_audit/physical_window.csv",
+  "sha256": "c9957fb21f1d58863e9d4111950580fdfd940a0990e00cddb4f8e80d5d3e8296"
+ },
+ {
+  "session_code": "P3_STRUCTURED_MIMIC_04",
+  "profile": "STRUCTURED_MIMIC",
+  "path": "/data/reconhid_js/paper_readiness/phase3_formal_batch_v1/STRUCTURED_MIMIC/P3_STRUCTURED_MIMIC_04/host_audit/physical_window.csv",
+  "sha256": "497d54a6b1c4cdd656596848210506f45cb5b7a05982683ad822ec9f071b5649"
+ },
+ {
+  "session_code": "P3_STRUCTURED_MIMIC_05",
+  "profile": "STRUCTURED_MIMIC",
+  "path": "/data/reconhid_js/paper_readiness/phase3_formal_batch_v1/STRUCTURED_MIMIC/P3_STRUCTURED_MIMIC_05/host_audit/physical_window.csv",
+  "sha256": "4bebf1d047ea0aea4a3c4631d4ae277d86d19a10095c9a6c530caca517669244"
+ },
+ {
+  "session_code": "P3_STRUCTURED_MIMIC_06",
+  "profile": "STRUCTURED_MIMIC",
+  "path": "/data/reconhid_js/paper_readiness/phase3_formal_batch_v1/STRUCTURED_MIMIC/P3_STRUCTURED_MIMIC_06/host_audit/physical_window.csv",
+  "sha256": "e216ce2703f5cf38531ab92f2affa2a9dce03c42e1b8d3b255c2ca799c56bdb5"
+ },
+ {
+  "session_code": "P3_STRUCTURED_MIMIC_07",
+  "profile": "STRUCTURED_MIMIC",
+  "path": "/data/reconhid_js/paper_readiness/phase3_formal_batch_v1/STRUCTURED_MIMIC/P3_STRUCTURED_MIMIC_07/host_audit/physical_window.csv",
+  "sha256": "054e412cd527444b209ac536bcec1bee40cd68d97048e03203caa410d1945622"
+ },
+ {
+  "session_code": "P3_STRUCTURED_MIMIC_08",
+  "profile": "STRUCTURED_MIMIC",
+  "path": "/data/reconhid_js/paper_readiness/phase3_formal_batch_v1/STRUCTURED_MIMIC/P3_STRUCTURED_MIMIC_08/host_audit/physical_window.csv",
+  "sha256": "c112c19cf6fa5b6a1f64e72bb9ac3e7be78645ba6702d022c562252aa4ce3e53"
+ },
+ {
+  "session_code": "P3_STRUCTURED_MIMIC_09",
+  "profile": "STRUCTURED_MIMIC",
+  "path": "/data/reconhid_js/paper_readiness/phase3_formal_batch_v1/STRUCTURED_MIMIC/P3_STRUCTURED_MIMIC_09/host_audit/physical_window.csv",
+  "sha256": "6650617f867238b12f5f7ee0fdefb62348945b830ff2b4dc84ec0718bfafe864"
+ },
+ {
+  "session_code": "P3_STRUCTURED_MIMIC_10",
+  "profile": "STRUCTURED_MIMIC",
+  "path": "/data/reconhid_js/paper_readiness/phase3_formal_batch_v1/STRUCTURED_MIMIC/P3_STRUCTURED_MIMIC_10/host_audit/physical_window.csv",
+  "sha256": "5547644e54cc4d739385ce29bd95fc9720c49c9049464ac94e51d562599cc1a5"
+ },
+ {
+  "session_code": "P3_HUMAN_TIMING_REPLAY_01",
+  "profile": "HUMAN_TIMING_REPLAY",
+  "path": "/data/reconhid_js/paper_readiness/phase3_replay_intake_20261123_v1/output/HUMAN_TIMING_REPLAY/P3_HUMAN_TIMING_REPLAY_01/host_audit/physical_window.csv",
+  "sha256": "5e932c6c60aced18fe7694c0a1db39a85b0b4e76d99b3694172c5d2b74fdaf6d"
+ },
+ {
+  "session_code": "P3_HUMAN_TIMING_REPLAY_02",
+  "profile": "HUMAN_TIMING_REPLAY",
+  "path": "/data/reconhid_js/paper_readiness/phase3_replay_intake_20261123_v1/output/HUMAN_TIMING_REPLAY/P3_HUMAN_TIMING_REPLAY_02/host_audit/physical_window.csv",
+  "sha256": "3478ba9c838f9a0200a23b44482798e26d9df7cad39a26d0a9ef38e4e502d510"
+ },
+ {
+  "session_code": "P3_HUMAN_TIMING_REPLAY_03",
+  "profile": "HUMAN_TIMING_REPLAY",
+  "path": "/data/reconhid_js/paper_readiness/phase3_replay_intake_20261123_v1/output/HUMAN_TIMING_REPLAY/P3_HUMAN_TIMING_REPLAY_03/host_audit/physical_window.csv",
+  "sha256": "927029ad36935c9d6a4dbb5106c8c6d7301d62d7da09490766c9b46df9c1368d"
+ },
+ {
+  "session_code": "P3_HUMAN_TIMING_REPLAY_04",
+  "profile": "HUMAN_TIMING_REPLAY",
+  "path": "/data/reconhid_js/paper_readiness/phase3_replay_intake_20261123_v1/output/HUMAN_TIMING_REPLAY/P3_HUMAN_TIMING_REPLAY_04/host_audit/physical_window.csv",
+  "sha256": "afbc68d57b490c8cb57eeadd7e67e822d28230336b81abf621cce8f8d1b5d5b4"
+ },
+ {
+  "session_code": "P3_HUMAN_TIMING_REPLAY_05",
+  "profile": "HUMAN_TIMING_REPLAY",
+  "path": "/data/reconhid_js/paper_readiness/phase3_replay_intake_20261123_v1/output/HUMAN_TIMING_REPLAY/P3_HUMAN_TIMING_REPLAY_05/host_audit/physical_window.csv",
+  "sha256": "e1a508d8bb431c9e364c467fbb38351fe892a9e4bcf9c59e8ab78126998a9626"
+ },
+ {
+  "session_code": "P3_HUMAN_TIMING_REPLAY_07",
+  "profile": "HUMAN_TIMING_REPLAY",
+  "path": "/data/reconhid_js/paper_readiness/phase3_replay_intake_20261123_v1/output/HUMAN_TIMING_REPLAY/P3_HUMAN_TIMING_REPLAY_07/host_audit/physical_window.csv",
+  "sha256": "a989625893f3635264122619b4d76b23714bb13e7017281cc328e0f772ce688b"
+ },
+ {
+  "session_code": "P3_HUMAN_TIMING_REPLAY_08",
+  "profile": "HUMAN_TIMING_REPLAY",
+  "path": "/data/reconhid_js/paper_readiness/phase3_replay_intake_20261123_v1/output/HUMAN_TIMING_REPLAY/P3_HUMAN_TIMING_REPLAY_08/host_audit/physical_window.csv",
+  "sha256": "84be843a185bf581bf6a3b1c89d84b755bc04455e53d14a979ab3ad42f8a1f05"
+ },
+ {
+  "session_code": "P3_HUMAN_TIMING_REPLAY_09",
+  "profile": "HUMAN_TIMING_REPLAY",
+  "path": "/data/reconhid_js/paper_readiness/phase3_replay_intake_20261123_v1/output/HUMAN_TIMING_REPLAY/P3_HUMAN_TIMING_REPLAY_09/host_audit/physical_window.csv",
+  "sha256": "60a14a1a07ec1c23c58c71c29ccd4504a6ee4424745956502e100f6423df676a"
+ },
+ {
+  "session_code": "P3_HUMAN_TIMING_REPLAY_10",
+  "profile": "HUMAN_TIMING_REPLAY",
+  "path": "/data/reconhid_js/paper_readiness/phase3_replay_intake_20261123_v1/output/HUMAN_TIMING_REPLAY/P3_HUMAN_TIMING_REPLAY_10/host_audit/physical_window.csv",
+  "sha256": "4982a8a160c6b15f8893f323cd0930b6a30a61863fbde323c45f483175b67849"
+ }
+]
