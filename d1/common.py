@@ -38,13 +38,18 @@ def timeline_to_events(session_id: str, strokes):
 
 def write_session(out_root: Path, session_id: str, strokes, *, scenario: str, input_source: str,
                   metadata: dict, private_metadata: dict | None = None) -> dict:
+    return write_events_session(out_root, session_id, timeline_to_events(session_id, strokes), scenario=scenario,
+                                input_source=input_source, metadata=metadata, private_metadata=private_metadata)
+
+
+def write_events_session(out_root: Path, session_id: str, events, *, scenario: str, input_source: str,
+                         metadata: dict, private_metadata: dict | None = None) -> dict:
     from src.coevolution_v9.raw_attack_generator import _write_raw_csv, _write_state_csv
     from src.features.extractor import FeatureExtractorV2
     from src.features.schema import EXPECTED_SCHEMA_SHA256, FEATURE_SCHEMA_VERSION
     from src.features.validators import validate_raw_events, validate_states, validate_windows
     from src.features.window_builder import WindowBuilder, write_windows_csv
 
-    events = timeline_to_events(session_id, strokes)
     result = FeatureExtractorV2().extract_states(events, participant_id="attack_synthetic", scenario=scenario,
                                                  input_source=input_source, label="attack")
     windows = WindowBuilder().build(result.states)
