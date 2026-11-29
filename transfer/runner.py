@@ -537,6 +537,11 @@ def evaluate_split(args, env_receipt):
             tf = time.monotonic()
             model = make_model(target, seed, len(x_normal), len(x_attack), args.n_jobs)
             fit_model(model, target, x_train, y_train)
+            if target == "random_forest":
+                # sklearn RF predict_proba with n_jobs>1 sums tree outputs in a
+                # thread-dependent order (ulp-level jitter, G0 finding 2026-11-29);
+                # n_jobs=1 gives the deterministic sequential sum.
+                model.n_jobs = args.predict_n_jobs
             ai = list(model.classes_).index(1)
             cal_scores = model.predict_proba(x_cal)[:, ai]
             test_scores = model.predict_proba(x_test)[:, ai]
@@ -545,6 +550,7 @@ def evaluate_split(args, env_receipt):
             row = dict(
                 split=split, bank_id=bank["bank_id"], arm=bank["arm"], detector=target, model_seed=seed,
                 balance_seed=args.balance_seed, normal_rule=args.normal_rule,
+                rf_predict_n_jobs=args.predict_n_jobs if target == "random_forest" else None,
                 normal_train_windows=len(train), attack_train_windows=len(attack_bank),
                 attack_train_sessions=len(bank_sessions),
                 normal_calibration_windows=len(cal), normal_test_windows=len(test),
@@ -595,7 +601,7 @@ def evaluate_split(args, env_receipt):
         status="JISA_V2_TRANSFER_SPLIT_PASS", split=split, finished_utc=now_iso(),
         runner_sha256=sha(Path(__file__)), runner_path=str(Path(__file__).resolve()),
         argv=sys.argv, banks=[b["bank_id"] for b in banks], targets=args.targets,
-        model_seeds=args.model_seeds, n_jobs=args.n_jobs, save_models=args.save_models,
+        model_seeds=args.model_seeds, n_jobs=args.n_jobs, predict_n_jobs=args.predict_n_jobs, save_models=args.save_models,
         new_rows_this_invocation=len(results), total_rows=len(all_rows),
         elapsed_seconds=round(time.monotonic() - t0, 2), mlp_config=MLP_CONFIG,
         env=env_receipt, libraries=library_versions(), host=platform.node(),
@@ -619,6 +625,8 @@ def main(argv=None):
     ap.add_argument("--balance-seed", type=int, default=PILOT_SEED)
     ap.add_argument("--normal-rule", default="equal")
     ap.add_argument("--n-jobs", type=int, default=PILOT_N_JOBS)
+    ap.add_argument("--predict-n-jobs", type=int, default=1,
+                    help="RF prediction threads; 1 = deterministic (A2_G0 used 4, pilot-identical)")
     ap.add_argument("--save-models", action=argparse.BooleanOptionalAction, default=True)
     ap.add_argument("--force", action="store_true", help="refit combos that already have DONE")
     ap.add_argument("--check-only", action="store_true", help="verify inputs and banks, fit nothing")
