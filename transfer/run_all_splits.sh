@@ -2,14 +2,15 @@
 # Run transfer/runner.py for all 90 N10 splits in parallel (CPU only).
 # Usage: run_all_splits.sh <out_root> <parallel> -- <runner args except --split/--out-root>
 # Example:
-#   run_all_splits.sh /data/reconhid_js/paper_readiness/JISA_V2_20261130/A2_G0 30 -- \
+#   run_all_splits.sh /home/js/reconhid_claude_workspace/working/outputs/JISA_V2_20261130/A2_G0 30 -- \
 #       --banks rq2:random_iterative ablation:guided_window_random_parent \
 #               ablation:random_window_guided_parent rq2:recon_hid --targets random_forest xgboost
 set -Eeuo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 OUT="$1"; PAR="$2"; shift 2
 [[ "${1:-}" == "--" ]] && shift
-case "$OUT" in /data/reconhid_js/paper_readiness/JISA_V2_20261130/?*) ;; *) echo "STOP: out root outside JISA_V2"; exit 2;; esac
+case "$OUT" in /home/js/reconhid_claude_workspace/working/outputs/JISA_V2_20261130/?*) ;; *) echo "STOP: out root outside JISA_V2 output root"; exit 2;; esac
+FREE_GB=$(df -BG --output=avail /home/js | tail -1 | tr -dc 0-9); [[ "$FREE_GB" -ge 20 ]] || { echo "STOP: only ${FREE_GB}G free on /home"; exit 2; }
 source "$HERE/run_env.sh"
 mkdir -p "$OUT/logs"
 SPLITS="$OUT/logs/SPLITS.txt"

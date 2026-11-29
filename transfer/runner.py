@@ -38,7 +38,11 @@ from pathlib import Path
 # Fixed locations and pins
 # ---------------------------------------------------------------------------
 BASE = Path("/data/reconhid_js")
-V2_OUT_ROOT = BASE / "paper_readiness/JISA_V2_20261130"
+# Outputs live in the js home workspace (lab-server policy 2026-11-29: home is free to
+# use, /data only when home lacks space). A2_G0/A4_SEEDS were first written to
+# /data/reconhid_js/paper_readiness/JISA_V2_20261130 and moved here (sha256-verified).
+V2_OUT_ROOT = Path("/home/js/reconhid_claude_workspace/working/outputs/JISA_V2_20261130")
+MIN_FREE_GB = 20.0  # refuse to start if the output filesystem has less free space
 RQ2_ROOT = BASE / "reruns/N10_RQ2_NEW_RUNS"
 RQ2_ENDPOINTS = RQ2_ROOT / "N10_RQ2_PAPER_FULLRUN_V1/ALL_1080_ENDPOINTS.csv"
 ABL_ROOT = BASE / "reruns/N10_ABLATION_NEW_RUNS"
@@ -427,6 +431,9 @@ def evaluate_split(args, env_receipt):
     out_root = Path(args.out_root).resolve()
     need(within(out_root, V2_OUT_ROOT) and out_root != V2_OUT_ROOT.resolve(),
          f"--out-root must be a subdirectory of {V2_OUT_ROOT}")
+    import shutil
+    free_gb = shutil.disk_usage(out_root if out_root.exists() else out_root.parent).free / 1e9
+    need(free_gb >= args.min_free_gb, f"only {free_gb:.1f} GB free on output filesystem (< {args.min_free_gb})")
     out = out_root / split
     out.mkdir(parents=True, exist_ok=True)
     private = out / "private"
@@ -628,6 +635,7 @@ def main(argv=None):
     ap.add_argument("--predict-n-jobs", type=int, default=1,
                     help="RF prediction threads; 1 = deterministic (A2_G0 used 4, pilot-identical)")
     ap.add_argument("--save-models", action=argparse.BooleanOptionalAction, default=True)
+    ap.add_argument("--min-free-gb", type=float, default=MIN_FREE_GB)
     ap.add_argument("--force", action="store_true", help="refit combos that already have DONE")
     ap.add_argument("--check-only", action="store_true", help="verify inputs and banks, fit nothing")
     ap.add_argument("--allow-dirty", action="store_true")
