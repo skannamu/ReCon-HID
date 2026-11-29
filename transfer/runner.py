@@ -335,7 +335,7 @@ def bank_stage2(split: str, methods: str, info: dict) -> dict:
     tag = "cge" if set(wanted) == set(STAGE2_METHODS) else "+".join(wanted)
     return dict(bank_id=f"stage2:{tag}", arm="STAT" if tag == "cge" else "STAT_" + tag,
                 source="fullchain_stage2_frozen", items=items, expect_windows=None,
-                expect_families=set(wanted))
+                expect_families={"journal_" + m for m in wanted})  # scenario labels of Stage-2 windows
 
 
 def bank_spec(split: str, spec_path: str, info: dict) -> dict:
@@ -355,6 +355,8 @@ BANK_PLUGINS = {"rq2": bank_rq2, "ablation": bank_ablation, "stage2": bank_stage
 def resolve_bank(token: str, split: str, info: dict) -> dict:
     kind, _, arg = token.partition(":")
     need(kind in BANK_PLUGINS and arg, "bank token must be kind:arg, got " + token)
+    if kind == "spec":
+        arg = arg.replace("{split}", split)  # one launcher argument for all splits
     return BANK_PLUGINS[kind](split, arg, info)
 
 

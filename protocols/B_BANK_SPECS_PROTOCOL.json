@@ -1,0 +1,29 @@
+{
+  "name": "JISA_V2_PHASE_B_BANK_CONSTRUCTION",
+  "version": 1,
+  "status": "frozen: written 2026-11-29 23:05 KST (draft sha256 3402c1ed...) before any Phase B fit, committed after B0 finished; normal rule = R1_equal_passwarn per B0_DECISION.json",
+  "analysis_type": "exploratory on the already-inspected A_final (RQ1 baselines and hybrids); confirmatory use only through D0/A_conf",
+  "normal_rule": "the rule frozen by B0 (protocols/B0_PROTOCOL.json); results under the current rule R1 are also reported",
+  "targets": ["random_forest", "xgboost", "mlp"],
+  "model_seed": 20261107,
+  "balance_seed": 20261107,
+  "rf_predict_n_jobs": 1,
+  "banks": {
+    "RR, GR, RG, GG": "2x2 banks, 5 rounds x 192 = 960 (rq2:random_iterative, ablation:guided_window_random_parent, ablation:random_window_guided_parent, rq2:recon_hid)",
+    "SMIX": "B1: rq2:static_mixed, 5 x 192 = 960, defender-free static family mix of the fixed-budget run",
+    "STAT2448": "B2a: stage2:cge, the frozen pre-specified Stage-2 constant/gaussian/empirical bank, 72 sessions x 34 = 2,448 windows",
+    "STAT960": "B2b: 320 windows per Stage-2 method; sessions of a method sorted by candidate_id; with base = floor(320/24) the first (320 - 24*base) sessions take base+1 windows, the rest base; within a session the windows at positions round(linspace(0, n-1, m)) in file order",
+    "STAT480": "same rule with 160 windows per method",
+    "X480 (X in RR, GR, RG, GG, SMIX)": "per round file (192 rows, file order): rank windows within their session in file order; sort by (rank is odd, rank, file row); keep the first 96. Concatenate rounds 0..4 (480 windows)",
+    "H_X = STAT480 + X480": "B3 hybrids for X in GG, RR, RG, GR, SMIX: STAT480 items first, then X480 items; 960 windows"
+  },
+  "planned_comparisons_exploratory": {
+    "RQ1_baselines": ["GG vs SMIX", "GG vs STAT960", "GG vs STAT2448", "parent-guided mean (RG, GG) vs SMIX, STAT960"],
+    "B3_guidance_inside_hybrid": ["H_GG vs H_RR", "H_RG vs H_RR", "parent main effect over H_RR, H_GR, H_RG, H_GG"],
+    "B3_practical_value": ["H_GG vs H_SMIX", "H_GG vs STAT960"]
+  },
+  "metrics": "all A3 metrics; primary summary for Phase B = standardised pAUC (FPR <= 5%) per Test participant (mean over 9 splits), mean of RF and XGB, matching the D0 primary; calibrated TPR@cal 1/3/5% with paired Test FPR and the matched-FPR decomposition are always reported alongside",
+  "inference": "participant-level paired exact sign-flip (n = 10), Holm within each listed comparison family, participant bootstrap CI; exploratory labels",
+  "validity_gate_G1": "every bank has the stated window count, no held-out family, no session overlap with A_final or normal data; no NaN scores; diversity table (unique sessions, families, rounds) complete for every bank and split",
+  "reporting_class": "R-mandatory: B1, B2, B3 (STATE_LEDGER 2a)"
+}
