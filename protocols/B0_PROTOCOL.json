@@ -1,0 +1,28 @@
+{
+  "name": "JISA_V2_B0_NORMAL_RULE_FREEZE",
+  "version": 1,
+  "frozen_utc_note": "Written 2026-11-29 before any B0 fit; committed to jisa_v2_code git (commit time = freeze time).",
+  "purpose": "Choose the normal-training rule applied identically to every arm in Phases B/D/E/F, using a normal-side criterion only (no A_final, no Test participant of the evaluated split, no arm comparison).",
+  "candidate_rules": {
+    "R1_equal_passwarn": "current rule: stride 5 within session, equal count per participant x scenario group (= smallest group, cap 3000), sessions PASS+WARN (74)",
+    "R2_equal_pass": "as R1 but PASS-only sessions (68) for normal training",
+    "R3_cap_passwarn": "stride 5, balance_mode=cap: every group keeps min(its size, 3000) windows, sessions PASS+WARN",
+    "R4_cap_pass": "as R3 but PASS-only sessions"
+  },
+  "session_status_source": "/data/reconhid_js/paper_final/01_dataset/validation_n10_clean/session_validation.csv (sha256 a6ef51bde6e2a8cba013cf477526302a1d2ba3790044240ebf73210aa35d6f08)",
+  "calibration_and_test_windows": "all sessions (PASS+WARN) under every rule; the rule changes normal TRAINING data only",
+  "units": "45 unique training-participant sets T (one per unordered {test, cal} pair; T = the other 8 participants). Reference split for banks = ordered split with test < cal.",
+  "inner_pseudo_pairs": "sorted T = t0..t7; pseudo pairs (pseudo-test, pseudo-cal) = (t0,t1), (t2,t3), (t4,t5), (t6,t7); pseudo-train = T minus the pair (6 participants). Normalizer fit on pseudo-train normal only.",
+  "attack_banks": ["rq2:random_iterative", "ablation:guided_window_random_parent", "ablation:random_window_guided_parent", "rq2:recon_hid", "rq2:static_mixed", "stage2:cge"],
+  "attack_bank_note": "All six banks that later phases compare are used with equal weight, so no arm is favoured by the rule choice.",
+  "targets": ["random_forest", "xgboost"],
+  "seeds": {"balance_seed": 20261107, "model_seed": 20261107},
+  "rf_predict_n_jobs": 1,
+  "threshold": "quantile_threshold(pseudo-cal scores, target_fpr) ('higher' quantile, strict >), targets 0.01 (decision) and 0.03, 0.05 (reported)",
+  "primary_criterion": "C(rule) = mean over (T, pseudo pair, bank, target) of |log10(max(FPR_pseudo_test, 1e-4) / 0.01)| at the 1% pseudo-calibration threshold (lower = better cross-user calibration transfer)",
+  "decision_rule": "best = argmin C. If C(R1) <= 1.05 * C(best), keep R1 (current rule, continuity); otherwise freeze best.",
+  "reported_secondary": ["mean/median/SD of pseudo-test FPR", "share of pseudo-test FPR > 5% and < 0.1%", "same log criterion at 3% and 5% targets", "per-T winner counts (robustness, not used for the decision)", "normal training window counts per rule"],
+  "disclosed_caveat": "The global rule aggregates over all 45 T sets, so each participant's normal data enters the choice through the T sets in which it is a training participant; the Test participant of a split never enters that split's own T.",
+  "outputs": "/home/js/reconhid_claude_workspace/working/outputs/JISA_V2_20261130/B0_NORMAL_RULE/ (row CSVs only; no models or scores saved)",
+  "reporting_class": "R-mandatory (STATE_LEDGER 2a: B0)"
+}
