@@ -454,8 +454,8 @@ def evaluate_split(args, env_receipt):
     train_raw, cal, test = _load_frozen_normal_splits(
         dataset_root=NORMAL_ROOT, manifest_path=info["normal_manifest"],
         parent_split_manifest=info["role"])
-    need(args.normal_rule == "equal", "only normal_rule=equal is implemented (B0 adds others)")
-    train, balance_report = db._balance_normal_train(train_raw, seed=args.balance_seed)
+    from transfer.normal_rules import apply_rule
+    train, balance_report = apply_rule(train_raw, args.normal_rule, args.balance_seed)
     normalizer = db._fit_normalizer(train)
     x_normal = db._full_features(train, normalizer)
     x_cal = db._full_features(cal, normalizer)
@@ -630,7 +630,8 @@ def main(argv=None):
     ap.add_argument("--targets", nargs="+", default=["random_forest", "xgboost"], choices=TARGETS)
     ap.add_argument("--model-seeds", nargs="+", type=int, default=[PILOT_SEED])
     ap.add_argument("--balance-seed", type=int, default=PILOT_SEED)
-    ap.add_argument("--normal-rule", default="equal")
+    ap.add_argument("--normal-rule", default="equal",
+                    choices=("equal", "R1_equal_passwarn", "R2_equal_pass", "R3_cap_passwarn", "R4_cap_pass"))
     ap.add_argument("--n-jobs", type=int, default=PILOT_N_JOBS)
     ap.add_argument("--predict-n-jobs", type=int, default=1,
                     help="RF prediction threads; 1 = deterministic (A2_G0 used 4, pilot-identical)")
