@@ -1,0 +1,106 @@
+{
+  "protocol_id": "RECONHID_JISA_V2_E_ADAPTIVE_V1",
+  "status": "frozen",
+  "frozen_by": "Claude (Opus) under the user's delegation of 2026-11-30; frozen before any adaptive search was run",
+  "prespecification": {
+    "source": "/data/reconhid_js/paper_final/04_configs/journal_extension_protocol_v1_n10.json (frozen 2026-11-01)",
+    "attacks": [
+      "recon_adaptive (guided, defender feedback)",
+      "random_parent_search (defender-blind, matched budget)"
+    ],
+    "note": "pre-specified in 2026-11 but never executed before this phase; settings used unchanged (5 rounds x 24 sessions, 8 parents, mutation 0.18, 24 fresh sessions from the final parents with a fresh seed and zero mutation)"
+  },
+  "targets": {
+    "models": "B_MAIN, 12 banks x {random_forest, xgboost, mlp}, seed 20261107 (same frozen models as D0)",
+    "threshold": "M0: Calibration-participant 1% threshold of each model",
+    "frozen_during_search": true
+  },
+  "runs": {
+    "E1": {
+      "oracle": "score",
+      "rounds": 5,
+      "queries": 120,
+      "splits": "all 90"
+    },
+    "E1_decision": {
+      "oracle": "decision (0/1 only; ties broken by candidate id)",
+      "rounds": 5,
+      "queries": 120,
+      "splits": "10 designated splits"
+    },
+    "E1_Q600": {
+      "oracle": "score",
+      "rounds": 25,
+      "queries": 600,
+      "splits": "10 designated splits"
+    },
+    "designated_splits_rule": "one split per Test participant: Calibration participant = the next participant in sorted order (cyclic)",
+    "designated_splits_file": "protocols/E_DESIGNATED_SPLITS.txt",
+    "designated_splits_sha256": "971a870e1fccf6ab092f9559dbba224385f386525fdf9dccf44d12ce8d00f3d9",
+    "E2": {
+      "space": "external human timing (SBU FIT half; attacker uses public data only, no N10): policy = (histogram|nshist, imitated SBU user, hold scale, press-interval scale); key sequence from SBU SOURCE users",
+      "search": "5 rounds x 24 sessions (Q = 120), 8 parents by the recon_adaptive priority, 3 children per parent, scale mutation exp(N(0, 0.18)) clipped to [0.25, 4], user switch p = 0.25, generator flip p = 0.10; 24 fresh sessions from the final parents (new seed, no mutation)",
+      "control": "same budget, random parents (defender-blind), once per split",
+      "oracle": "score",
+      "splits": "all 90",
+      "note": "designed in this phase (not pre-specified in 2026-11); reported as a secondary adaptive experiment"
+    }
+  },
+  "metrics": {
+    "primary_E_endpoint": "fresh-session full-evasion rate: share of the 24 fresh sessions with no window above the threshold",
+    "others": [
+      "fresh-session majority-evasion rate (>=50% windows undetected)",
+      "fresh window TPR",
+      "mean fresh score",
+      "first evading query in the search phase (session with no flagged window; censored if none)",
+      "attacker cost: realised injection rate (keys/s) of evading fresh sessions (max) and of all fresh sessions (median)",
+      "family composition of the final parents"
+    ]
+  },
+  "analysis": {
+    "unit": "Test participant (n = 10), mean over its splits",
+    "tests": "exact two-sided sign-flip; Holm within each family; descriptive (no confirmatory claim)",
+    "families": {
+      "adaptivity_gain": "recon_adaptive minus random_parent_search full-evasion rate, per arm (12 contrasts per target)",
+      "arm_robustness": {
+        "GG_vs_RR": {
+          "GG": 1,
+          "RR": -1
+        },
+        "parent_main": {
+          "RG": 0.5,
+          "GG": 0.5,
+          "RR": -0.5,
+          "GR": -0.5
+        },
+        "GG_vs_SMIX": {
+          "GG": 1,
+          "SMIX": -1
+        },
+        "GG_vs_STAT960": {
+          "GG": 1,
+          "STAT960": -1
+        },
+        "H_GG_vs_STAT960": {
+          "H_GG": 1,
+          "STAT960": -1
+        },
+        "H_GG_vs_H_RR": {
+          "H_GG": 1,
+          "H_RR": -1
+        }
+      }
+    },
+    "reporting": "all arms x targets, all runs; null and adverse results reported (R-required, STATE_LEDGER 2a)"
+  },
+  "storage": "generated session files are deleted after scoring (scores, parents and summaries kept)",
+  "scripts_sha256": {
+    "e/adaptive_search.py": "6256048e1da952218cd93c838506f9742191509409c85f131d20291af0c4a73a",
+    "e/human_space.py": "ba8a59c9553fbd226255ccdd7390636cb124ec4cd1db5d96b03f4fafc98d8b74",
+    "run_splits.sh": "22f54d4aa32bc4e6404a77a470bd33ec375248ac3917b9697ecfcefdaeca87a6"
+  },
+  "vendored_search_sha256": "103781b00f6d3599760f17ada72d096c92ce374282eec066ed8eca0653dd602a",
+  "ext_protocol_sha256": "f7fdb6d9042e09785dcfbe295b6c783bf0f05f2cb8e79b72bae8660898eb7814",
+  "e2_cache_sha256": "b345b0c72d85053e9153a42a7070020470f983e2add2c4575957f5f51802a7c6",
+  "smoke_note": "engineering smokes (1 split x 1 model, E_SMOKE / E2_SMOKE) were run before freezing; not used for decisions"
+}
