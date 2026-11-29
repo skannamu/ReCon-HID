@@ -1,0 +1,21 @@
+{
+  "name": "JISA_V2_B8_OOF_POOLED_THRESHOLD",
+  "version": 1,
+  "frozen_note": "Written 2026-11-30 before any B8 computation; commit time = freeze time.",
+  "purpose": "Calibration mitigation: does a threshold set on participant-weighted pooled out-of-fold (OOF) normal scores of the Train participants reduce the cross-user calibration gap (Test FPR minus target) compared with the single-Calibration-participant threshold, and how do the arm comparisons look under it?",
+  "scope": {"banks": "all 12 Phase B banks of B_MAIN (RR, GR, RG, GG, SMIX, STAT2448, STAT960, H_GG, H_RR, H_RG, H_GR, H_SMIX)", "targets": ["random_forest", "xgboost"], "splits": 90, "model_seed": 20261107, "normal_rule": "R1 (equal, frozen by B0)"},
+  "folds": "sorted Train participants t0..t7 -> 4 folds {t0,t1},{t2,t3},{t4,t5},{t6,t7}. Fold model: normal of the other 6 Train participants balanced by R1 (seed 20261107), normalizer fit on that normal only, the full bank of the arm, identical hyper-parameters and model seed; it scores ALL normal windows of the 2 held-out fold participants (RF prediction single-thread).",
+  "main_model": "the B_MAIN model (all 8 Train participants); its Calibration, Test and A_final scores are read from B_MAIN scores.npz",
+  "thresholds": {
+    "M0_cal_only": "existing quantile_threshold on the Calibration participant (B_MAIN)",
+    "M1_oof8": "PRIMARY: smallest observed pooled OOF score v such that the mean over the 8 Train participants of FPR_p(v) = share of p's OOF scores > v is <= target (each participant weighted equally)",
+    "M2_oof8_plus_cal": "SENSITIVITY: as M1 with the Calibration participant's main-model scores as a 9th participant"
+  },
+  "targets_fpr": [0.01, 0.03, 0.05],
+  "decision_scale": "strict score > threshold on the main model's Test and A_final scores",
+  "outcomes": ["participant-macro Test FPR and calibration gap (Test FPR - target)", "mean |log10(max(FPR,1e-4)/target)| (B0 criterion)", "share of splits with Test FPR > 5x target and < target/10", "A_final TPR and session-any", "2x2 parent/window contrasts and the Phase B comparison families under M1"],
+  "inference": "participant-level (n = 10) paired exact sign-flip and bootstrap CI, exploratory; no confirmatory claim (A_final already inspected)",
+  "disclosed_caveats": ["OOF models are fit on 6 Train participants while the deployed model uses 8, so OOF and deployed score scales can differ", "the Test participant never enters M0, M1 or M2"],
+  "outputs": "/home/js/reconhid_claude_workspace/working/outputs/JISA_V2_20261130/B8_OOF/<split>/ (rows CSV, thresholds, OOF scores npz)",
+  "reporting_class": "R-mandatory (STATE_LEDGER 2a: B8)"
+}
