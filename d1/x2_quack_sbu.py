@@ -3,15 +3,17 @@
 
 Participants of the SBU schema-v2 conversion are split by seed into FIT (timing
 distributions) and SOURCE (key sequences) halves; N10 data are never used.
-Per keystroke, hold HT and signed flight FT (release of the previous key -> press
-of this key, ms) are drawn i.i.d. from:
-  uniform   U[p1, p99] of the pooled FIT values
-  gaussian  N(mean, sd), HT truncated at 1 ms
-  histogram bootstrap from the pooled FIT values (HT and FT independently)
-  nshist    bootstrap from the FIT values of the same within-session position
+Per keystroke, hold HT and press->press interval DD (ms; the convention of the
+González corpus used by QUACK!, see d1/x1_gonzalez.py) are drawn i.i.d. from the pooled
+FIT values restricted to their [p1, p99] range (pauses up to p99 kept, longer breaks
+dropped; session 3 fix after the dev smoke showed SDs of 0.8 s / 3.2 s from outliers):
+  uniform   U[p1, p99]
+  gaussian  normal with the trimmed mean/SD, truncated to [p1, p99] by rejection
+  histogram bootstrap from the trimmed pooled values (HT and DD independently)
+  nshist    bootstrap from the trimmed values of the same within-session position
             quartile (non-stationary histogram)
 Key sequence: a random contiguous 84-key segment of a SOURCE session (VK codes).
-Timeline: p_0 = 1 s, r_i = p_i + HT_i, p_{i+1} = r_i + FT_{i+1}; repairs as X1.
+Timeline: p_0 = 1 s, p_{i+1} = p_i + DD_{i+1}, r_i = p_i + HT_i; repairs as X1.
 Source session ids are written only to 0600 private files.
 """
 from __future__ import annotations
@@ -44,16 +46,24 @@ def load_sessions():
 
 def read_state(path):
     import pandas as pd
-    df = pd.read_csv(path, usecols=["keystroke_index", "vkey", "hold_time_s", "signed_flight_time_s",
+    df = pd.read_csv(path, usecols=["keystroke_index", "vkey", "hold_time_s", "press_interval_s",
                                     "pairing_status", "participant_id"])
     return df
+
+
+def tnorm(rng, mu, sd, lo, hi, n):
+    out = np.empty(0)
+    while len(out) < n:
+        x = rng.normal(mu, sd, 4 * n)
+        out = np.r_[out, x[(x >= lo) & (x <= hi)]]
+    return out[:n]
 
 
 def timeline(vks, hts, fts):
     rep = defaultdict(int)
     p = [1_000 * MS]
     for i in range(1, len(vks)):
-        nxt = p[i - 1] + int(round((hts[i - 1] + fts[i]) * MS))
+        nxt = p[i - 1] + int(round(fts[i] * MS))
         if nxt <= p[i - 1]:
             nxt = p[i - 1] + MS
             rep["press_order"] += 1
@@ -120,15 +130,22 @@ def main():
         if n < 2:
             continue
         ht.append(df["hold_time_s"].to_numpy(float) * 1000)
-        ft.append(df["signed_flight_time_s"].to_numpy(float) * 1000)
+        ft.append(df["press_interval_s"].to_numpy(float) * 1000)
         q.append(np.minimum((np.arange(n) * 4) // n, 3))
     HT, FT, Q = np.concatenate(ht), np.concatenate(ft), np.concatenate(q)
     ok = np.isfinite(HT) & np.isfinite(FT) & (HT > 0)
     HT, FT, Q = HT[ok], FT[ok], Q[ok]
-    fit = dict(n_keystrokes=int(len(HT)), n_sessions=len(ht), ht_p1_p99=[float(np.percentile(HT, 1)), float(np.percentile(HT, 99))],
-               ft_p1_p99=[float(np.percentile(FT, 1)), float(np.percentile(FT, 99))],
+    raw = dict(n=int(len(HT)), ht_mean_sd=[float(HT.mean()), float(HT.std())], dd_mean_sd=[float(FT.mean()), float(FT.std())],
+               dd_negative_share=float(np.mean(FT < 0)))
+    hlo, hhi = np.percentile(HT, [1, 99])
+    flo, fhi = np.percentile(FT, [1, 99])
+    HT, HQ = HT[(HT >= hlo) & (HT <= hhi)], Q[(HT >= hlo) & (HT <= hhi)]
+    FT, FQ = FT[(FT >= flo) & (FT <= fhi)], Q[(FT >= flo) & (FT <= fhi)]
+    fit = dict(untrimmed=raw, n_keystrokes=int(len(HT)), n_sessions=len(ht), ht_p1_p99=[float(hlo), float(hhi)],
+               ft_p1_p99=[float(flo), float(fhi)],
                ht_mean_sd=[float(HT.mean()), float(HT.std())], ft_mean_sd=[float(FT.mean()), float(FT.std())],
-               ht_median=float(np.median(HT)), ft_median=float(np.median(FT)), ft_negative_share=float(np.mean(FT < 0)))
+               ht_median=float(np.median(HT)), ft_median=float(np.median(FT)), ft_negative_share=float(np.mean(FT < 0)),
+               ft_definition="press_interval (press->press, DD)", trim="[p1, p99] per variable")
     # key-sequence sources
     src_sessions = []
     for r in src_rows:
@@ -150,15 +167,15 @@ def main():
                 hts = rng.uniform(*fit["ht_p1_p99"], KEYS)
                 fts = rng.uniform(*fit["ft_p1_p99"], KEYS)
             elif g == "gaussian":
-                hts = np.maximum(rng.normal(*fit["ht_mean_sd"], KEYS), 1.0)
-                fts = rng.normal(*fit["ft_mean_sd"], KEYS)
+                hts = tnorm(rng, *fit["ht_mean_sd"], *fit["ht_p1_p99"], KEYS)
+                fts = tnorm(rng, *fit["ft_mean_sd"], *fit["ft_p1_p99"], KEYS)
             elif g == "histogram":
                 hts = HT[rng.integers(0, len(HT), KEYS)]
                 fts = FT[rng.integers(0, len(FT), KEYS)]
             else:
                 pos = np.minimum((np.arange(KEYS) * 4) // KEYS, 3)
-                hts = np.array([HT[Q == b][rng.integers(0, int((Q == b).sum()))] for b in pos])
-                fts = np.array([FT[Q == b][rng.integers(0, int((Q == b).sum()))] for b in pos])
+                hts = np.array([HT[HQ == b][rng.integers(0, int((HQ == b).sum()))] for b in pos])
+                fts = np.array([FT[FQ == b][rng.integers(0, int((FQ == b).sum()))] for b in pos])
             strokes, rep = timeline(vks, hts, fts)
             sid = f"x2_{g}_{k:03d}"
             recs.append(write_session(out, sid, strokes, scenario=f"x2_{g}", input_source="conf_x2_quack_sbu",
