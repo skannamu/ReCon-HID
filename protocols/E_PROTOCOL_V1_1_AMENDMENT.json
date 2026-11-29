@@ -1,0 +1,10 @@
+{
+  "amends": "protocols/E_PROTOCOL_V1.json (sha256 cdcc3b958cdb879ffb9f6b29bca9cce077cce874a10cfe8f09a596ae916c622d)",
+  "version": "V1.1",
+  "date": "2026-11-30T03:41+09:00",
+  "reason": "engineering failure: the vendored run_iterative_attack_search raises 'Frozen protocol requires 5 rounds', so the frozen E1_Q600 run (rounds=25) stopped on all 10 splits before any search; no outcome existed",
+  "change": "E1_Q600 only: e/adaptive_search_q.py copies the vendored function source verbatim at run time and replaces exactly one line 'if rounds != 5:' by 'if rounds not in (5, 25):'; all other settings, seeds and metrics unchanged; the patched source sha256 is written to every receipt",
+  "patched_source_sha256_prefix": "79363c30cda4f0a4",
+  "runner_sha256": "1d02e1170721c740a0c47d81dcb36ed039cc82790d72264212b9db1f24273171",
+  "failed_attempt_kept": "outputs/JISA_V2_20261130/E1_Q600_FAILED_GUARD/"
+}
