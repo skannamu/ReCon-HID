@@ -9,7 +9,7 @@ FREE_GB=$(df -BG --output=avail /home/js | tail -1 | tr -dc 0-9); [[ "$FREE_GB" 
 source "$HERE/run_env.sh"
 mkdir -p "$OUT/logs"
 export HERE OUT JV2_PY
-ARGS="$(printf '%q ' "$@")"; export ARGS
+if [[ $# -gt 0 ]]; then ARGS="$(printf '%q ' "$@")"; else ARGS=""; fi; export ARGS
 echo "START $(date -Is) parallel=$PAR args=$ARGS" >> "$OUT/logs/CONTROLLER.log"
 seq 0 44 | xargs -P "$PAR" -I{} bash -c 'cd "$HERE" && eval "$JV2_PY -B b0/normal_rule_lotpo.py --t-index {} --out-root \"$OUT\" $ARGS" > "$OUT/logs/T{}.log" 2>&1 && echo "PASS {}" || echo "FAIL {}"' | tee -a "$OUT/logs/CONTROLLER.log"
 echo "END $(date -Is)" >> "$OUT/logs/CONTROLLER.log"
