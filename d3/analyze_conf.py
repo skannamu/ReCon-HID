@@ -11,6 +11,8 @@ rejected): non-inferiority of the external-user (SBU) FPR of H_GG versus STAT960
 calibrated 1% threshold (M0), unit = SBU participant, FPR averaged over the 90 splits and
 RF/XGB, log-ratio margin 1.25, one-sided alpha 0.025 (analysis/stats.noninferiority_log_ratio).
 Everything else is a key secondary (descriptive; Holm within the Phase-B families).
+Source-LSTM D5 (d3/score_lstm.py, five source arms, own 1% calibration rule) enters as target
+"lstm_d5"; the Phase-1 prospective contrasts GG-GR and GG-RG are reported as a secondary family.
 """
 from __future__ import annotations
 
@@ -62,7 +64,9 @@ SECONDARY_FAMILIES = {
     "B3_practical_value": {"H_GG_vs_H_SMIX": {"H_GG": 1, "H_SMIX": -1}, "H_GG_vs_STAT960": {"H_GG": 1, "STAT960": -1}},
     "2x2_main_effects": {"parent_main": {"RG": .5, "GG": .5, "RR": -.5, "GR": -.5},
                          "window_main": {"GR": .5, "GG": .5, "RR": -.5, "RG": -.5}},
+    "Phase1_replication": {"GG_vs_GR": {"GG": 1, "GR": -1}, "GG_vs_RG": {"GG": 1, "RG": -1}},
 }
+LSTM_ARMS = ["GG", "RR", "SMIX", "GR", "RG"]
 SECONDARY_METRICS = ["P_pauc5", "P_pauc1", "P_auroc", "P_tpr_M0_1", "P_tpr_M0_3", "P_tpr_M0_5", "P_tpr_M1_1",
                      "P_oracle_tpr_test1", "R_pauc5", "R_tpr_M0_1", "X1_pauc5", "X2_pauc5", "N_pauc5",
                      "X1_tpr_M0_1", "X2_tpr_M0_1", "N_tpr_M0_1", "sbu_fpr_M0_1", "sbu_fpr_M1_1"]
@@ -144,6 +148,41 @@ def split_rows(split, droot, sets, m1, sbu_store):
     return rows
 
 
+def lstm_rows(split, lroot, sets):
+    idx = np.load(lroot / split / "private/index.npz")
+    rows = []
+    for arm in LSTM_ARMS:
+        z = np.load(lroot / split / f"lstm_{arm}.npz")
+        neg, thr = z["test"], float(z["threshold"][0])
+        row = dict(split=split, test=split.removeprefix("test_").split("__cal_")[0], bank=f"lstm_{arm}", arm=arm,
+                   target="lstm_d5")
+        pos = np.concatenate([z[k] for k in sets["primary"]])
+        w = np.concatenate([np.full(len(z[k]), 1.0 / (len(sets["primary"]) * len(z[k]))) for k in sets["primary"]])
+        row["P_pauc5"] = wauc(neg, pos, w, 0.05)
+        row["P_pauc1"] = wauc(neg, pos, w, 0.01)
+        row["P_auroc"] = wauc(neg, pos, w)
+        t_or = float(np.quantile(neg, 0.99, method="higher"))
+        row["P_oracle_tpr_test1"] = float(np.sum(w * (pos > t_or)) / w.sum())
+        row["test_fpr_M0_1"] = float(np.mean(neg > thr))
+        row["P_tpr_M0_1"] = float(np.sum(w * (pos > thr)) / w.sum())
+        if "Q1" in z:
+            row["q1_fpr_M0_1"] = float(np.mean(z["Q1"] > thr))
+        for k in sets["all"]:
+            pk = z[k]
+            row[f"{k}_pauc5"] = wauc(neg, pk, np.ones(len(pk)), 0.05)
+            row[f"{k}_auroc"] = wauc(neg, pk, np.ones(len(pk)))
+            det = pk > thr
+            row[f"{k}_tpr_M0_1"] = float(np.mean(det))
+            sess = idx[f"{k}_session"]
+            row[f"{k}_session_any_M0_1"] = float(np.mean([det[sess == q].any() for q in np.unique(sess)]))
+        if "SBU" in z:
+            users = idx["SBU_participant"]
+            uniq, inv = np.unique(users, return_inverse=True)
+            row["sbu_fpr_M0_1"] = float((np.bincount(inv, weights=(z["SBU"] > thr).astype(float)) / np.bincount(inv)).mean())
+        rows.append(row)
+    return rows
+
+
 def macro(rows, arm, targets, metric):
     vals = defaultdict(list)
     for r in rows:
@@ -154,6 +193,8 @@ def macro(rows, arm, targets, metric):
         if len(v) != 9 * len(targets):
             raise ValueError(f"incomplete {arm} {targets} {metric} {p}: {len(v)}")
         out[p] = float(np.mean(v))
+    if not out:
+        raise ValueError(f"no values {arm} {targets} {metric}")
     return out
 
 
@@ -172,8 +213,12 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--protocol-sha256", default="")
     ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--lstm", default="", help="root of d3/score_lstm.py outputs (required for the confirmatory run)")
     a = ap.parse_args()
     droot = Path(a.scores).resolve()
+    lroot = Path(a.lstm).resolve() if a.lstm else None
+    if not a.selftest:
+        R.need(lroot is not None, "--lstm is required")
     out = Path(a.out).resolve()
     R.need(R.within(out, OUT_ROOT), "out outside V2 root")
     R.need(not git("status", "--porcelain").strip(), "repository dirty")
@@ -192,6 +237,8 @@ def main():
     rows = []
     for sp in splits:
         rows += split_rows(sp, droot, sets, m1, sbu_store)
+        if lroot is not None and (lroot / sp / "DONE").is_file():
+            rows += lstm_rows(sp, lroot, sets)
     out.mkdir(parents=True, exist_ok=True)
     keys = sorted({k for r in rows for k in r}, key=lambda k: (k.startswith("scen__"), k))
     with open(out / "D3_ROWS.csv", "w", newline="") as f:
@@ -211,22 +258,28 @@ def main():
         hyp[h]["p_holm"] = adj[h]
         hyp[h]["rejected"] = bool(adj[h] <= ALPHA)
     # ---- H3 (fixed order after H2b) ----
-    users = sbu_store["users"]
+    if a.selftest:  # pseudo-SBU (Calibration sessions) differs per split: H3 not computable
+        sbu_store = None
+    users = sbu_store["users"] if sbu_store else None
     fu = {}
-    for arm in ("H_GG", "STAT960"):
-        mats = [np.mean(sbu_store[(arm, t, "M0_1")], axis=0) for t in ("random_forest", "xgboost")]
-        fu[arm] = dict(zip(users.tolist(), (0.5 * (mats[0] + mats[1])).tolist()))
-    h3 = S.noninferiority_log_ratio(fu["H_GG"], fu["STAT960"], margin_ratio=1.25, seed=20261130)
-    h3["tested"] = hyp["H2b"]["rejected"]
-    h3["rejected"] = bool(h3["tested"] and h3["p_noninferiority"] <= ALPHA)
-    h3["mean_fpr_H_GG"] = float(np.mean(list(fu["H_GG"].values())))
-    h3["mean_fpr_STAT960"] = float(np.mean(list(fu["STAT960"].values())))
+    if sbu_store:
+        for arm in ("H_GG", "STAT960"):
+            mats = [np.mean(sbu_store[(arm, t, "M0_1")], axis=0) for t in ("random_forest", "xgboost")]
+            fu[arm] = dict(zip(users.tolist(), (0.5 * (mats[0] + mats[1])).tolist()))
+        h3 = S.noninferiority_log_ratio(fu["H_GG"], fu["STAT960"], margin_ratio=1.25, seed=20261130)
+        h3["tested"] = hyp["H2b"]["rejected"]
+        h3["rejected"] = bool(h3["tested"] and h3["p_noninferiority"] <= ALPHA)
+        h3["mean_fpr_H_GG"] = float(np.mean(list(fu["H_GG"].values())))
+        h3["mean_fpr_STAT960"] = float(np.mean(list(fu["STAT960"].values())))
+    else:
+        h3 = dict(tested=False, rejected=False, geometric_ratio=None, p_noninferiority=None,
+                  mean_fpr_H_GG=None, mean_fpr_STAT960=None, note="selftest: not computable")
 
     # ---- arm table (participant macro, per target and RF/XGB mean) ----
     arm_rows = []
     metrics = [k for k in keys if k not in ("split", "test", "bank", "arm", "target")]
     for arm in ARM.values():
-        for tg in (("random_forest",), ("xgboost",), ("mlp",), ("random_forest", "xgboost")):
+        for tg in (("random_forest",), ("xgboost",), ("mlp",), ("random_forest", "xgboost"), ("lstm_d5",)):
             r = dict(arm=arm, target="+".join(tg))
             for m in metrics:
                 try:
@@ -234,7 +287,8 @@ def main():
                     r[m] = float(np.mean(list(mm.values())))
                 except ValueError:
                     pass
-            arm_rows.append(r)
+            if len(r) > 2:
+                arm_rows.append(r)
     with open(out / "D3_ARMS.csv", "w", newline="") as f:
         fn = ["arm", "target"] + metrics
         wr = csv.DictWriter(f, fieldnames=fn)
@@ -244,12 +298,12 @@ def main():
     sec = []
     for fam, cons in SECONDARY_FAMILIES.items():
         for metric in SECONDARY_METRICS:
-            for tg in (("random_forest", "xgboost"), ("random_forest",), ("xgboost",), ("mlp",)):
+            for tg in (("random_forest", "xgboost"), ("random_forest",), ("xgboost",), ("mlp",), ("lstm_d5",)):
                 res = {}
                 for name, wts in cons.items():
                     try:
                         res[name] = contrast(rows, wts, tg, metric, "two-sided", seed=20261130)
-                    except (ValueError, KeyError):
+                    except (ValueError, KeyError, ZeroDivisionError):
                         pass
                 if not res:
                     continue
@@ -262,9 +316,10 @@ def main():
         wr = csv.DictWriter(f, fieldnames=list(sec[0]))
         wr.writeheader()
         wr.writerows(sec)
-    np.savez_compressed(out / "D3_SBU_USER_FPR_M0_1.npz", users=users,
-                        **{f"{arm}__{t}": np.mean(sbu_store[(arm, t, "M0_1")], axis=0)
-                           for arm in ARM.values() for t in TARGETS})
+    if sbu_store:
+        np.savez_compressed(out / "D3_SBU_USER_FPR_M0_1.npz", users=users,
+                            **{f"{arm}__{t}": np.mean(sbu_store[(arm, t, "M0_1")], axis=0)
+                               for arm in ARM.values() for t in TARGETS})
     res = dict(protocol_sha256=None if a.selftest else R.sha(PROTOCOL), analyzer_sha256=R.sha(Path(__file__)),
                git_head=git("rev-parse", "HEAD").strip(), alpha_familywise_one_sided=ALPHA,
                primary_family={h: {k: v for k, v in d.items() if k != "per_participant"} | dict(
