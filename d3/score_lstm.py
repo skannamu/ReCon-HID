@@ -4,6 +4,7 @@
 Test-normal windows (integrity: must reproduce the saved D5_fixed V_final predictions) and
 the requested evaluation inputs. Decision rule and 1% threshold are the defender's own
 calibration (max_component_threshold_ratio, Calibration participant only).
+Integrity: Test-normal decision scores must equal the saved V_final predictions exactly (CUDA).
 
 --inputs aconf   : A_conf sets X1, X2, N, R + SBU + Test q1ms (D3; confirmatory)
 --inputs selftest: A_final (already inspected) as a pseudo set, no external data
@@ -63,7 +64,9 @@ def main():
     ap.add_argument("--inputs", choices=("aconf", "selftest", "physical"), required=True)
     ap.add_argument("--aconf", default=str(OUT_ROOT / "D1_CONF/A_CONF_MANIFEST.json"))
     ap.add_argument("--physical-list", default="")
-    ap.add_argument("--device", default="cpu")
+    ap.add_argument("--device", default="cuda:0",
+                    help="the saved D5_fixed predictions were computed on CUDA; CPU differs by up to 2e-3 (1/12,041 "
+                         "decisions on the selftest split), so integrity requires CUDA")
     a = ap.parse_args()
     t0 = time.monotonic()
     out = Path(a.out).resolve() / a.split
@@ -115,7 +118,7 @@ def main():
         rows.append(dict(arm=arm, method=method, frozen_dir=str(fdir), model_sha256=R.sha(fdir / "best_model.pt"),
                          threshold=thr, test_max_abs_diff_vs_saved=diff, test_decision_agreement=agree,
                          test_fpr=float(np.mean(st.decision_score > thr))))
-        R.need(agree >= 0.999 and diff <= 1e-3, f"{arm}: integrity vs saved D5_fixed predictions failed "
+        R.need(agree == 1.0 and diff <= 1e-6, f"{arm}: integrity vs saved D5_fixed predictions failed "
                                                  f"(max diff {diff}, agreement {agree})")
     meta = {}
     for k, ds in inputs.items():
