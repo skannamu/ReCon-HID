@@ -10,7 +10,7 @@ detection of every attack set (A_final, A_conf sets, set-equal unions such as P)
 Summaries: (i) deployable choice from Calibration FA/h only, (ii) oracle reference using the
 participant-mean Test FA/h. Participant macro as R1 (9 splits -> participant -> 10 participants).
 
-All metric primitives are imported from the validated R1 library drafts/r1/ops_metrics.py
+All metric primitives are imported from the validated R1 library r1/ops_metrics.py
 (build_table, normal_metrics, attack_metrics, build_conf_tables, normal_session_info, ...).
 
 Stages:  --stage rows       compute CURVE_ROWS.csv (parallel over splits)
@@ -30,7 +30,7 @@ from pathlib import Path
 
 import numpy as np
 
-R1_DIR = Path("/home/js/reconhid_claude_workspace/working/drafts/r1")
+R1_DIR = Path(__file__).resolve().parents[1] / "r1"
 sys.path.insert(0, str(R1_DIR))
 import ops_metrics as OM  # noqa: E402
 

@@ -2,7 +2,7 @@
 """R8 E2-v2: the E2 external human-timing attacker (e/human_space.py, unchanged search, budget and
 ranking) with the policy space extended by contiguous block bootstrap of the imitated SBU user's
 own (HT, DD) sequence, block length L in {5, 10, 25} (gens block5/block10/block25), next to the
-i.i.d. histogram/nshist generators. Run through drafts/r8/run_e_v2.py-style redirection:
+i.i.d. histogram/nshist generators. Run through r8/run_e_v2.py-style redirection:
   human_space_v2.py --models-root <dir> <human_space args...>"""
 from __future__ import annotations
 

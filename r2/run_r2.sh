@@ -9,7 +9,7 @@ set -euo pipefail
 source /home/js/reconhid_claude_workspace/working/jisa_v2_code/run_env.sh
 export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 NUMEXPR_NUM_THREADS=4
 V2=/home/js/reconhid_claude_workspace/working/outputs/JISA_V2_20261130
-HERE=/home/js/reconhid_claude_workspace/working/drafts/r2
+HERE=/home/js/reconhid_claude_workspace/working/jisa_v2_code/r2
 OUT=${1:-$V2/R2_PRIOR}
 MAN=${2:-$V2/D1_CONF/A_CONF_MANIFEST.json}
 shift $(( $# > 2 ? 2 : $# )) || true

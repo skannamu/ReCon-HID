@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Independent check of R1C_ENR_CURVES (does not import ops_metrics, curves.py or enr_curves.py).
 
-Uses the loop implementation of drafts/r1/verify_bruteforce.py (session_loop, by_session, state,
+Uses the loop implementation of r1/verify_bruteforce.py (session_loop, by_session, state,
 conf_order) with an own enrolment split (folder-name chronology, as in that verifier), an own
 order-statistic threshold and own enrolment-portion hours (csv module, release timestamps) for a
 stratified random sample of CURVE_ROWS rows; re-derives the deployable choice for every split x bank x
@@ -20,7 +20,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, "/home/js/reconhid_claude_workspace/working/drafts/r1")
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "r1"))
 import verify_bruteforce as VB  # noqa: E402
 
 V2, NR, RULE = VB.V2, VB.NR, VB.RULE

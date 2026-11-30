@@ -3,7 +3,7 @@
 # splits for V2_G/H_V2, physical re-scoring of v2 arms. All scripts are unchanged Phase E/F code via wrappers.
 set -Eeuo pipefail
 HERE=/home/js/reconhid_claude_workspace/working/jisa_v2_code
-D=/home/js/reconhid_claude_workspace/working/drafts/r8
+D="$HERE/r8"
 O=/home/js/reconhid_claude_workspace/working/outputs/JISA_V2_20261130
 SPL=$O/R6_MAIN/logs/SPLITS.txt
 DES=$HERE/protocols/E_DESIGNATED_SPLITS.txt

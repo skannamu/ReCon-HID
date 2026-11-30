@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Independent check of R1B_CURVES (does not import ops_metrics or curves.py).
 
-Re-computes, with the loop-based R1 verifier functions (drafts/r1/verify_bruteforce.py:
+Re-computes, with the loop-based R1 verifier functions (r1/verify_bruteforce.py:
 session_loop, by_session, state, conf_order), for a stratified random sample of CURVE_ROWS rows:
 the grid threshold (own order statistic), Calibration and Test window FPR / events / hours / FA/h,
 and session detection of A_final, X1, X2, N, R and P. Re-derives the deployable choice (C5) with a
@@ -20,7 +20,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, "/home/js/reconhid_claude_workspace/working/drafts/r1")
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "r1"))
 import verify_bruteforce as VB  # noqa: E402
 
 V2, NR = VB.V2, VB.NR

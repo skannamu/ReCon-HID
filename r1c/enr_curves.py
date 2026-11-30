@@ -5,11 +5,11 @@ Definition: step brief; operationalisations R1C_ENR_CURVES/DEVIATIONS.md (writte
 Per split x bank x target x f x rule: thr = quantile(1 - f, 'higher') of the Test participant's
 enrolment-window scores (R1 ENR split); enrolment-portion FA/h (in-sample), ENR-test-portion FA/h and
 window FPR, and session detection of A_final, A_conf X1, X2, N, R and P against that threshold.
-Deployable summary from the enrolment-portion FA/h. Metric primitives: drafts/r1/ops_metrics.py;
-selection / macro helpers: drafts/r1b/curves.py (both imported unchanged).
+Deployable summary from the enrolment-portion FA/h. Metric primitives: r1/ops_metrics.py;
+selection / macro helpers: r1b/curves.py (both imported unchanged).
 
 Run (CPU): source jisa_v2_code/run_env.sh; $JV2_PY enr_curves.py --out <dir> [--workers 36]
-Other roots: same CLI as drafts/r1b/curves.py (--bmain, --banks, --conf-root, --conf-scores, ...).
+Other roots: same CLI as r1b/curves.py (--bmain, --banks, --conf-root, --conf-scores, ...).
 Nothing is printed per session.
 """
 from __future__ import annotations
@@ -22,8 +22,8 @@ from pathlib import Path
 
 import numpy as np
 
-sys.path.insert(0, "/home/js/reconhid_claude_workspace/working/drafts/r1b")
-import curves as C  # noqa: E402  (also puts drafts/r1 on sys.path)
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "r1b"))
+import curves as C  # noqa: E402  (also puts r1 on sys.path)
 
 OM = C.OM
 need = OM.need
