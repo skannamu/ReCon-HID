@@ -1,0 +1,277 @@
+{
+ "id": "CONFIRMATORY_PROTOCOL_V2",
+ "status": "frozen",
+ "created": "2026-11-30T09:03:33.180329+00:00",
+ "r0_design_sha256": "853fb38ad4d947c388b7d2ebef3ccda3cd8b5da1a9f39e38db0021de3b39b5c6",
+ "history": "Study 1 (D0 V1, A_conf) is reported unchanged. v2 was designed after seeing A_conf (disclosed). A_conf2 generators and the master-seed commitment were frozen in R0 before loop v2 existed.",
+ "a_conf2": {
+  "manifest": "R7_ACONF2/A_CONF2_MANIFEST.json",
+  "sets": [
+   "NB",
+   "NH",
+   "NG",
+   "NT",
+   "KX1",
+   "KX2"
+  ],
+  "generator_sha256": {
+   "d4/conf2_novel.py": "0beb0e1a976841be4cc71bd2784b8fb5197992b47f4efdebb997f16da9c96494",
+   "d4/sbu_common.py": "3f53f75148d03cb290cd4b09f09d9d862cd3572357be7da36fe3dd709fef0035",
+   "d4/conf2_known.py": "483b83df794538f16ce22463d82a47e7b9f0c56a1cea235ec46365d74d4da0e3",
+   "d4/generate_conf2.py": "762cc8f3e3a4114b3a09297880bb03eb06105644eb17c2f8937c78fed60db62b",
+   "d1/x2_quack_sbu.py": "3e49d89fd851c16da48dceb825aa5b30642dee1f55f5eded8017af38bbc5ce9d",
+   "d1/x1_gonzalez.py": "1908f69a3ab250006fcce9122b8089afb34c62018b69de94063755dc7c79b331",
+   "d1/common.py": "a06e18b5d0fd8a89cf92ebe6b59d6c96abe71dde49b962184b9b35c07a2642a5"
+  }
+ },
+ "strata": {
+  "primary_novel": [
+   "NB",
+   "NH",
+   "NG"
+  ],
+  "tool": [
+   "NT"
+  ],
+  "known_type": [
+   "KX1",
+   "KX2"
+  ],
+  "all_attacks": [
+   "NB",
+   "NH",
+   "NG",
+   "NT",
+   "KX1",
+   "KX2"
+  ]
+ },
+ "primary": {
+  "hypotheses": {
+   "P4": {
+    "V2_G": 1,
+    "GG": -1
+   }
+  },
+  "endpoint_metric": "primary_novel_pauc5",
+  "targets": [
+   "random_forest",
+   "xgboost",
+   "mlp"
+  ],
+  "alpha": 0.025,
+  "test": "exact one-sided sign-flip over 10 Test participants, Holm",
+  "demoted_by_power_rule": [
+   "P1",
+   "P2",
+   "P3"
+  ],
+  "power_input_sha256": "a162abcd3c5caaaf4eef4d55004dfff02748dd1f91f5f8d882d4f19f5ccbb8dd"
+ },
+ "safety": {
+  "arm": "V2_G",
+  "reference": "STAT960",
+  "populations": [
+   "AALTO",
+   "SBU"
+  ],
+  "targets": [
+   "random_forest",
+   "xgboost"
+  ],
+  "threshold": "M1 OOF pooled 1%",
+  "margin_pp": 1.0,
+  "rule": "user-level FPR averaged over 90 splits and targets; non-inferior if bootstrap 97.5% upper bound of mean(V2_G - STAT960) < margin"
+ },
+ "key_secondary_families": {
+  "demoted_and_new_contrasts": {
+   "contrasts": {
+    "P1": {
+     "V2_G": 1,
+     "V2_R": -1
+    },
+    "P2": {
+     "V2_G": 1,
+     "SMIX_V2": -1
+    },
+    "P3": {
+     "V2_G": 1,
+     "STAT960": -1
+    },
+    "GRUOLD_G_vs_R": {
+     "GRUOLD_G": 1,
+     "GRUOLD_R": -1
+    },
+    "H_V2_vs_H_GG": {
+     "H_V2": 1,
+     "H_GG": -1
+    },
+    "H_V2_vs_STAT960": {
+     "H_V2": 1,
+     "STAT960": -1
+    },
+    "V2_G_vs_H_GG": {
+     "V2_G": 1,
+     "H_GG": -1
+    }
+   },
+   "targets": [
+    "mean3",
+    "random_forest",
+    "xgboost",
+    "mlp"
+   ],
+   "metrics": [
+    "primary_novel_pauc5",
+    "tool_pauc5",
+    "known_type_pauc5",
+    "all_attacks_pauc5"
+   ]
+  },
+  "v1_replication": {
+   "contrasts": {
+    "H1_MLP_parent_main": {
+     "RG": 0.5,
+     "GG": 0.5,
+     "RR": -0.5,
+     "GR": -0.5
+    },
+    "H1_parent_main": {
+     "RG": 0.5,
+     "GG": 0.5,
+     "RR": -0.5,
+     "GR": -0.5
+    },
+    "H2_H_GG_vs_H_RR": {
+     "H_GG": 1,
+     "H_RR": -1
+    },
+    "H2b_H_GG_vs_STAT960": {
+     "H_GG": 1,
+     "STAT960": -1
+    }
+   },
+   "targets": [
+    "mlp",
+    "rf+xgb"
+   ],
+   "metrics": [
+    "primary_novel_pauc5",
+    "all_attacks_pauc5"
+   ]
+  }
+ },
+ "operational_secondary": "R1 definitions of R0_DESIGN_V1 (drafts/r1 code, committed as r1/) on A_conf2 and Aalto/SBU; R2 prior-work detectors (r2/) on A_conf2",
+ "evaluation": {
+  "score_root": "R7_CONF2",
+  "banks": {
+   "B_MAIN": [
+    "rq2__random_iterative",
+    "ablation__guided_window_random_parent",
+    "ablation__random_window_guided_parent",
+    "rq2__recon_hid",
+    "rq2__static_mixed",
+    "stage2__cge",
+    "spec__STAT960",
+    "spec__H_GG",
+    "spec__H_RR",
+    "spec__H_RG",
+    "spec__H_GR",
+    "spec__H_SMIX"
+   ],
+   "R6_MAIN/runner": [
+    "spec__V2_rf_ext_G",
+    "spec__V2_rf_ext_R",
+    "spec__V2_smix_ext",
+    "spec__H_V2",
+    "spec__V2_gru_old_G",
+    "spec__V2_gru_old_R"
+   ]
+  },
+  "arms": {
+   "RR": [
+    "B_MAIN",
+    "rq2__random_iterative"
+   ],
+   "GR": [
+    "B_MAIN",
+    "ablation__guided_window_random_parent"
+   ],
+   "RG": [
+    "B_MAIN",
+    "ablation__random_window_guided_parent"
+   ],
+   "GG": [
+    "B_MAIN",
+    "rq2__recon_hid"
+   ],
+   "SMIX": [
+    "B_MAIN",
+    "rq2__static_mixed"
+   ],
+   "STAT2448": [
+    "B_MAIN",
+    "stage2__cge"
+   ],
+   "STAT960": [
+    "B_MAIN",
+    "spec__STAT960"
+   ],
+   "H_GG": [
+    "B_MAIN",
+    "spec__H_GG"
+   ],
+   "H_RR": [
+    "B_MAIN",
+    "spec__H_RR"
+   ],
+   "H_RG": [
+    "B_MAIN",
+    "spec__H_RG"
+   ],
+   "H_GR": [
+    "B_MAIN",
+    "spec__H_GR"
+   ],
+   "H_SMIX": [
+    "B_MAIN",
+    "spec__H_SMIX"
+   ],
+   "V2_G": [
+    "R6_MAIN/runner",
+    "spec__V2_rf_ext_G"
+   ],
+   "V2_R": [
+    "R6_MAIN/runner",
+    "spec__V2_rf_ext_R"
+   ],
+   "SMIX_V2": [
+    "R6_MAIN/runner",
+    "spec__V2_smix_ext"
+   ],
+   "H_V2": [
+    "R6_MAIN/runner",
+    "spec__H_V2"
+   ],
+   "GRUOLD_G": [
+    "R6_MAIN/runner",
+    "spec__V2_gru_old_G"
+   ],
+   "GRUOLD_R": [
+    "R6_MAIN/runner",
+    "spec__V2_gru_old_R"
+   ]
+  },
+  "m1_roots": [
+   "B8_OOF",
+   "R6_MAIN/oof"
+  ],
+  "model_list": "protocols/D0V2_MODEL_SHA256.json",
+  "model_list_sha256": "fe16bbe076162d0e939157f52cacfb07c2ee1ce1437530b3e37fd49d18eebe8c",
+  "script_sha256": {
+   "r7/score_conf2.py": "3ace8e309c1b4b87b5202aff211f356aea7c14673aec4cd198fceb9b9b1b9077",
+   "r7/analyze_conf2.py": "7df94b1c6c2984da5efd36abd95f6b2fa4048870861e352120c79d94e5dfc0e6",
+   "d4/generate_conf2.py": "762cc8f3e3a4114b3a09297880bb03eb06105644eb17c2f8937c78fed60db62b"
+  }
+ }
+}
