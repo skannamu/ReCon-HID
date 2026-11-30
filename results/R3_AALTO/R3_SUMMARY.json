@@ -1,0 +1,17 @@
+{
+  "attack_space_keys": 2104522,
+  "attack_space_keys_per_user_min_median": [
+    466,
+    697.0
+  ],
+  "attack_space_users": 3000,
+  "cache_sha256": "1d6e314a595239a14850b0bdf7ddae335627948c2b6f5b25d09aa5c08b68d018",
+  "eval_excluded": 2,
+  "eval_failed_sentences": 0,
+  "eval_users": 3000,
+  "eval_windows": 71266,
+  "members": 168595,
+  "note": "EVAL_NORMAL is not scored before the D0-v2 freeze",
+  "script_sha256": "9baee990a820235ac7b57f8c3ebccc112512591b0a4e596f63439265d768b8aa",
+  "zip_sha256_expected": "5fb217e0e1273017a6789c5c7ebcc00eed624f2f6426c284da2077a88e270420"
+}

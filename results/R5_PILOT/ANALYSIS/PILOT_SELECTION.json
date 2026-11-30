@@ -1,0 +1,31 @@
+{
+  "candidates": {
+    "gru_ext_G": {
+      "fpr_test": 4.453602617851284,
+      "guard_pass": true,
+      "score_mean": 75.9988070893791,
+      "score_min": 60.28405211138935
+    },
+    "gru_old_G": {
+      "fpr_test": 6.006814879375075,
+      "guard_pass": true,
+      "score_mean": 75.17131391346959,
+      "score_min": 52.14674440542068
+    },
+    "rf_ext_G": {
+      "fpr_test": 4.680113961001861,
+      "guard_pass": true,
+      "score_mean": 76.29307128462662,
+      "score_min": 60.72360604677042
+    },
+    "rf_old_G": {
+      "fpr_test": 5.691106265672921,
+      "guard_pass": true,
+      "score_mean": 75.44061981947873,
+      "score_min": 51.670724965569626
+    }
+  },
+  "chosen": "rf_ext_G",
+  "gg_fpr_test": 5.356007733502307,
+  "rule": "R0_DESIGN_V1 pilot"
+}

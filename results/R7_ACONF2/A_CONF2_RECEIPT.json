@@ -1,0 +1,140 @@
+{
+  "created": "2026-11-30T09:09:17.304410+00:00",
+  "git_head": "702c3325301e848b382afcf0cc916a534116c77a",
+  "manifest_sha256": "3a9dabb369e4ff7456c21b7ae65dd28d90b77f9505a3035b5a187918d084a1a1",
+  "protocol_sha256": "c8a3810d3c3418627023a6f97cf7768a25ea01ba1223376ca1119beba9836caa",
+  "r0_sha256": "853fb38ad4d947c388b7d2ebef3ccda3cd8b5da1a9f39e38db0021de3b39b5c6",
+  "sets": {
+    "KX1": {
+      "sessions": 125,
+      "windows": 4250
+    },
+    "KX2": {
+      "sessions": 48,
+      "windows": 1632
+    },
+    "NB": {
+      "sessions": 48,
+      "windows": 1632
+    },
+    "NG": {
+      "sessions": 48,
+      "windows": 1632
+    },
+    "NH": {
+      "sessions": 48,
+      "windows": 1632
+    },
+    "NT": {
+      "sessions": 48,
+      "windows": 2222
+    }
+  },
+  "summaries": {
+    "KX1": {
+      "confirmatory": true,
+      "excluded_a_conf_files": 250,
+      "script_sha256": "483b83df794538f16ce22463d82a47e7b9f0c56a1cea235ec46365d74d4da0e3",
+      "seed": 3587301121,
+      "sessions": 125,
+      "set": "KX1",
+      "windows": 4250
+    },
+    "KX2": {
+      "confirmatory": true,
+      "fit": {
+        "ft_definition": "press_interval (press->press, DD)",
+        "ft_mean_sd": [
+          204.36593672527354,
+          220.9968378287198
+        ],
+        "ft_median": 144.0,
+        "ft_negative_share": 0.0,
+        "ft_p1_p99": [
+          27.0,
+          2296.0
+        ],
+        "ht_mean_sd": [
+          106.8560788054929,
+          36.73278169622804
+        ],
+        "ht_median": 104.0,
+        "ht_p1_p99": [
+          9.0,
+          272.0
+        ],
+        "n_keystrokes": 2166651,
+        "n_sessions": 2554,
+        "trim": "[p1, p99] per variable",
+        "untrimmed": {
+          "dd_mean_sd": [
+            284.1544817637361,
+            2564.865559703094
+          ],
+          "dd_negative_share": 0.0,
+          "ht_mean_sd": [
+            113.04929865399706,
+            435.0716597539456
+          ],
+          "n": 2208539
+        }
+      },
+      "fit_participants": 529,
+      "script_sha256": "3e49d89fd851c16da48dceb825aa5b30642dee1f55f5eded8017af38bbc5ce9d",
+      "seed": 3587301122,
+      "sessions": 48,
+      "set": "X2",
+      "source_participants": 529,
+      "windows": 1632
+    },
+    "NB": {
+      "common_sha256": "3f53f75148d03cb290cd4b09f09d9d862cd3572357be7da36fe3dd709fef0035",
+      "confirmatory": true,
+      "family": "sbu_block",
+      "fit_participants": 529,
+      "fit_users_used": 528,
+      "script_sha256": "0beb0e1a976841be4cc71bd2784b8fb5197992b47f4efdebb997f16da9c96494",
+      "seed": 3587301117,
+      "sessions": 48,
+      "set": "NB",
+      "windows": 1632
+    },
+    "NG": {
+      "common_sha256": "3f53f75148d03cb290cd4b09f09d9d862cd3572357be7da36fe3dd709fef0035",
+      "confirmatory": true,
+      "family": "gru_learned",
+      "fit_participants": 529,
+      "fit_users_used": 527,
+      "gru_final_loss": 6.514303684234619,
+      "gru_state_sha256": "db3f58f65e29a2e309151e2c6c35a75763978d661590d47a9d93712fd31c7eaa",
+      "gru_steps": 2500,
+      "script_sha256": "0beb0e1a976841be4cc71bd2784b8fb5197992b47f4efdebb997f16da9c96494",
+      "seed": 3587301119,
+      "sessions": 48,
+      "set": "NG",
+      "windows": 1632
+    },
+    "NH": {
+      "common_sha256": "3f53f75148d03cb290cd4b09f09d9d862cd3572357be7da36fe3dd709fef0035",
+      "confirmatory": true,
+      "family": "hmm_ar",
+      "fit_participants": 529,
+      "fit_users_used": 527,
+      "script_sha256": "0beb0e1a976841be4cc71bd2784b8fb5197992b47f4efdebb997f16da9c96494",
+      "seed": 3587301118,
+      "sessions": 48,
+      "set": "NH",
+      "windows": 1632
+    },
+    "NT": {
+      "common_sha256": "3f53f75148d03cb290cd4b09f09d9d862cd3572357be7da36fe3dd709fef0035",
+      "confirmatory": true,
+      "family": "tool_timing",
+      "script_sha256": "0beb0e1a976841be4cc71bd2784b8fb5197992b47f4efdebb997f16da9c96494",
+      "seed": 3587301120,
+      "sessions": 48,
+      "set": "NT",
+      "windows": 2222
+    }
+  }
+}

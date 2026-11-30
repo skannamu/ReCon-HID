@@ -1,0 +1,38 @@
+{
+  "seed": 20261107,
+  "arms": [
+    "GG",
+    "GR",
+    "H_GG",
+    "H_GR",
+    "H_RG",
+    "H_RR",
+    "H_SMIX",
+    "RG",
+    "RR",
+    "SMIX",
+    "STAT2448",
+    "STAT960"
+  ],
+  "primary": "pAUC<=5% per Test participant, mean of RF and XGB",
+  "families": {
+    "RQ1_baselines": [
+      "GG_vs_SMIX",
+      "GG_vs_STAT960",
+      "GG_vs_STAT2448",
+      "PG_vs_SMIX",
+      "PG_vs_STAT960"
+    ],
+    "B3_guidance_inside_hybrid": [
+      "H_GG_vs_H_RR",
+      "H_RG_vs_H_RR",
+      "H_parent_main"
+    ],
+    "B3_practical_value": [
+      "H_GG_vs_H_SMIX",
+      "H_GG_vs_STAT960"
+    ]
+  },
+  "analysis_type": "post_hoc_exploratory",
+  "protocol": "protocols/B_BANK_SPECS_PROTOCOL.json"
+}

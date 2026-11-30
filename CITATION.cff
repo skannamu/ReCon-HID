@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite the ReCon-HID article once published; until then, cite this repository."
+title: "ReCon-HID: code, frozen protocols and aggregated results"
+type: software
+authors:
+  - family-names: Jang
+    given-names: J.S.
+    affiliation: Incheon National University
+version: 1.0.0
+license: MIT
+keywords:
+  - HID injection
+  - keystroke timing
+  - intrusion detection
+  - adversarial robustness
