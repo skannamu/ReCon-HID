@@ -1,0 +1,162 @@
+{
+ "id": "R0_DESIGN_V1",
+ "status": "frozen",
+ "created_kst": "2026-11-30",
+ "purpose": "Phase R strengthening: design elements fixed BEFORE loop v2 code exists and before any Phase R outcome is seen (reporting policy §2a).",
+ "reporting": {
+  "R_required": [
+   "R1 operational metrics",
+   "R2 prior-work detectors",
+   "R5 every pilot arm (supplement)",
+   "R6 dev results",
+   "R7 all confirmatory hypotheses incl. v1 replication",
+   "R8 adaptive attacks and physical rescoring"
+  ],
+  "R_optional": []
+ },
+ "roles": {
+  "aalto": {
+   "zip_sha256": "5fb217e0e1273017a6789c5c7ebcc00eed624f2f6426c284da2077a88e270420",
+   "rule": "h = int(sha256('reconhid-aalto-role-v1|' + member_basename).hexdigest(), 16); even h -> ATTACK_SPACE, odd h -> EVAL_NORMAL; within each role keep the 3000 members with the smallest h",
+   "ATTACK_SPACE": "loop v2 human-timing families only (per-user within-sentence HT and press->press DD, DD <= 3000 ms; position quartile within sentence)",
+   "EVAL_NORMAL": "untouched until the single D0-v2 scoring; windows built only inside sentences with >= 50 keystrokes, stride 5, at most 100 windows per user (seed 20261130), like D2 SBU",
+   "never": "a member in both roles; Aalto never used as normal TRAINING data"
+  },
+  "sbu": "evaluation only (A_conf2 donors, external FPR, E2); never in loop v2",
+  "gonzalez": "evaluation only (KX1); never in loop v2",
+  "n10": "loop v2 N10 human families fitted per split from that split's Train participants only (as STAT)"
+ },
+ "a_conf2": {
+  "generator_sha256": {
+   "d4/conf2_novel.py": "0beb0e1a976841be4cc71bd2784b8fb5197992b47f4efdebb997f16da9c96494",
+   "d4/sbu_common.py": "3f53f75148d03cb290cd4b09f09d9d862cd3572357be7da36fe3dd709fef0035",
+   "d4/conf2_known.py": "483b83df794538f16ce22463d82a47e7b9f0c56a1cea235ec46365d74d4da0e3",
+   "d4/generate_conf2.py": "762cc8f3e3a4114b3a09297880bb03eb06105644eb17c2f8937c78fed60db62b",
+   "d1/x2_quack_sbu.py": "3e49d89fd851c16da48dceb825aa5b30642dee1f55f5eded8017af38bbc5ce9d",
+   "d1/x1_gonzalez.py": "1908f69a3ab250006fcce9122b8089afb34c62018b69de94063755dc7c79b331",
+   "d1/common.py": "a06e18b5d0fd8a89cf92ebe6b59d6c96abe71dde49b962184b9b35c07a2642a5"
+  },
+  "master_seed_sha256": "b0d5251d8ea46ce5849b5e3e5356c4c345628ca7b5630ab6c1ad0f41973c9a22",
+  "sets": {
+   "NB": "sbu_block 48 (L in 5,10,25)",
+   "NH": "hmm_ar 48",
+   "NG": "gru_learned 48 (2500 steps)",
+   "NT": "tool_timing 48",
+   "KX1": "Gonzalez synthesizers 125 (1 per synth x variant x group, A_conf X1 files excluded)",
+   "KX2": "SBU i.i.d. QUACK-style 48 (12 per generator)"
+  },
+  "strata": {
+   "primary_novel": [
+    "NB",
+    "NH",
+    "NG"
+   ],
+   "tool": [
+    "NT"
+   ],
+   "known_type": [
+    "KX1",
+    "KX2"
+   ]
+  },
+  "stratum_weighting": "set-equal within a stratum (each set weighted equally regardless of window count), as D0 P",
+  "separation_rule": "loop v2 only generates i.i.d. per-keystroke timing; every primary-novel family has temporal dependence and an SBU donor corpus that the loop never sees",
+  "dev_smoke": "R0_SMOKE generated with dev seeds 2.5e9 band; never scored by any detector"
+ },
+ "loop_v2": {
+  "skeleton": "generalised c2/rf_loop.py; vendored generator and selection functions reused",
+  "sources": {
+   "rf": "C2 settings (transfer RF, seed 20261107), retrained from scratch each round on normal + cumulative bank",
+   "gru": "GRU(hidden 64) over [50x12] + MLP(32) over [12] context -> logit; trained from scratch each round on normal + cumulative bank; class-balanced BCE; 8 epochs; Adam 1e-3; batch 512; seed fixed; threshold = Calibration-normal 1% quantile"
+  },
+  "spaces": {
+   "old": [
+    "burst_pause",
+    "constant_fast",
+    "correction_heavy",
+    "jittered_mimic",
+    "overlap_dense",
+    "shortcut_heavy"
+   ],
+   "extended": "old + human families n10_gmm (baseline_attack_generator._gaussian_sample fitted to a Train participant x scenario), n10_empirical (_empirical_sample), aalto_hist, aalto_nshist (ATTACK_SPACE per-user i.i.d. histograms); evolvable: donor index, hold scale, interval scale, pause weight + the 10-scalar correction/modifier/overlap/repeat mechanics; never contiguous replay"
+  },
+  "parents": "old space: 8 with family coverage (as v1); extended space: 12 with coverage over two groups (synthetic families / human families)",
+  "window_selection": "random diverse (window factor dropped: in-loop window effect ~0 in v1)",
+  "budget": "5 rounds x 192 windows = 960",
+  "logging": "per round: Calibration FPR of the source, family composition, pool bypass share"
+ },
+ "pilot": {
+  "splits": "protocols/E_DESIGNATED_SPLITS.txt (10)",
+  "configs": [
+   "rf_old (= C2_RF, existing)",
+   "rf_extended",
+   "gru_old",
+   "gru_extended"
+  ],
+  "arms_per_config": [
+   "guided parent",
+   "random parent"
+  ],
+  "extra_arm": "SMIX_V2 = static uniform mix of the extended families at 960",
+  "dev_strata": [
+   "A_final",
+   "A_conf X1",
+   "A_conf X2",
+   "A_conf N"
+  ],
+  "selection_score": "min over dev strata of the 3-target (RF, XGB, MLP) mean participant-macro pAUC(FPR<=5%) of the guided arm",
+  "guard": "3-target mean Test-normal FPR at the Calibration 1% threshold <= GG's value + 1.0 pp; if no config passes, choose the lowest FPR config",
+  "tie": "within 0.25 pp -> higher mean over strata",
+  "report": "all pilot arms (R-required, supplement); source and space effects descriptive only"
+ },
+ "r6_arms": [
+  "V2_G",
+  "V2_R",
+  "SMIX_V2",
+  "H_V2 = STAT480 + V2_G480"
+ ],
+ "d0v2_skeleton": {
+  "endpoint": "primary-novel stratum, 3-target mean participant-macro McClish pAUC(FPR<=5%), 10 Test participants, exact sign-flip one-sided, Holm m=4, family alpha 0.025",
+  "primary": {
+   "P1": "V2_G - V2_R",
+   "P2": "V2_G - SMIX_V2",
+   "P3": "V2_G - STAT960",
+   "P4": "V2_G - GG"
+  },
+  "demotion_rule": "before freezing, a hypothesis whose dev power (sign-flip simulation from A_conf dev effects, as analysis/d0_power.py) is < 50% is moved to key secondary; m shrinks accordingly",
+  "safety_family": "FPR non-inferiority V2_G vs STAT960 at the M1 threshold, Aalto EVAL_NORMAL + SBU user-macro, margin 1.0 pp, own alpha 0.025",
+  "key_secondary": [
+   "per-target primary contrasts",
+   "tool and known-type strata",
+   "v1 replication on A_conf2 with frozen B_MAIN models: H1-MLP (GG-RR, MLP) and H2 (H_GG-H_RR)",
+   "R1 operational metrics",
+   "R1 enrollment thresholds",
+   "R2 prior-work detectors",
+   "H_V2 vs H_GG and vs STAT960"
+  ]
+ },
+ "r1_definitions": {
+  "alarm_rules": {
+   "any": "a window over threshold",
+   "k2of3": ">= 2 of the last 3 windows over threshold",
+   "k3of5": ">= 3 of the last 5 windows over threshold"
+  },
+  "events": "an alarm event starts when the rule turns true; a new event needs the rule false for >= 50 consecutive keystrokes (refractory = one window length)",
+  "false_alarms_per_hour": "alarm events in Test-normal sessions / Test-normal typing hours (first press to last release, from state/state.csv timestamps)",
+  "detection_delay": "keystrokes and seconds from the first keystroke of an attack session to the last keystroke of the first alarming window",
+  "session_detection": "share of attack sessions with >= 1 alarm event",
+  "thresholds": [
+   "M0 Calibration 1/3/5%",
+   "M1 OOF pooled 1/3/5%",
+   "ENR per-user enrollment 1/3/5%"
+  ],
+  "enrollment": "participants with >= 6 sessions: chronologically first third of sessions enrol, rest test; participants with 4 sessions: first 30% of keystrokes of each session enrol, test windows start >= 50 keystrokes after the boundary; threshold = enrolment-score quantile (method='higher'); first-session task confound disclosed"
+ },
+ "r2_baselines": {
+  "duckhunt_speed": "score = window press rate (keys/s); threshold at Calibration-normal quantile (DuckHunt-style max-speed rule)",
+  "isolation_forest": "IsolationForest(n_estimators=300, random_state=20261107) on Train-normal 612-d (same normaliser); score = -score_samples",
+  "mahalanobis": "Ledoit-Wolf Gaussian on Train-normal 612-d; score = squared Mahalanobis distance",
+  "scaled_manhattan_user": "per-user enrolment windows (R1 split); score = sum_j |x_j - mean_j| / (MAD_j + 1e-6) over the 12 window-context features and per-feature means of the 50x12 block"
+ },
+ "storage": "home only (pools deleted after scoring; v2 models saved; pilot models not saved)"
+}
