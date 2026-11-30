@@ -218,7 +218,7 @@ def main():
         w = csv.DictWriter(f, fieldnames=["arm", "target"] + metrics)
         w.writeheader()
         w.writerows(arms_tab)
-    res = dict(protocol_sha256=R.sha(PROTOCOL), primary=prim, safety=safety, key_secondary=sec,
+    res = dict(protocol_sha256=None if a.selftest_protocol else R.sha(PROTOCOL), primary=prim, safety=safety, key_secondary=sec,
                analyzer_sha256=R.sha(Path(__file__)))
     R.atomic_json(out / "CONF2_RESULTS.json", res)
     print(json.dumps({h: dict(mean=v["mean_delta"], wins=v["wins"], p=v["p_one_sided"], p_holm=v["p_holm"],
