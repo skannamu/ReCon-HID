@@ -34,6 +34,7 @@ TAG = "D0V2_FROZEN"
 O = R.V2_OUT_ROOT
 TARGETS = ["random_forest", "xgboost", "mlp"]
 SEED = 20261107
+EXPECT_PER_PARTICIPANT = 9  # selftest sets this to None
 
 
 def git(*args):
@@ -106,7 +107,7 @@ def macro(rows, arm, targets, metric):
             vals[r["test"]].append(float(r[metric]))
     out = {}
     for p, v in vals.items():
-        if len(v) != 9 * len(targets):
+        if EXPECT_PER_PARTICIPANT and len(v) != EXPECT_PER_PARTICIPANT * len(targets):
             raise ValueError(f"incomplete {arm} {targets} {metric} {p}: {len(v)}")
         out[p] = float(np.mean(v))
     return out
@@ -129,16 +130,25 @@ def contrast(rows, weights, targets, metric, seed, alternative):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
+    ap.add_argument("--selftest-protocol", default="")
+    ap.add_argument("--splits", type=int, default=90, help="selftest only: number of scored splits expected")
     a = ap.parse_args()
-    R.need(TAG in git("tag", "--list", TAG).split(), f"tag {TAG} missing")
-    frozen = git("show", f"{TAG}:protocols/{PROTOCOL.name}")
-    R.need(hashlib.sha256(frozen.encode()).hexdigest() == R.sha(PROTOCOL), "protocol hash")
-    proto = json.loads(frozen)
-    R.need(R.sha(Path(__file__)) == proto["evaluation"]["script_sha256"]["r7/analyze_conf2.py"], "analyzer changed")
+    global EXPECT_PER_PARTICIPANT
+    if a.selftest_protocol:
+        EXPECT_PER_PARTICIPANT = None
+        proto = json.loads(Path(a.selftest_protocol).read_text())
+        R.need(proto["status"] == "selftest", "selftest protocol")
+    else:
+        R.need(a.splits == 90, "confirmatory run uses all 90 splits")
+        R.need(TAG in git("tag", "--list", TAG).split(), f"tag {TAG} missing")
+        frozen = git("show", f"{TAG}:protocols/{PROTOCOL.name}")
+        R.need(hashlib.sha256(frozen.encode()).hexdigest() == R.sha(PROTOCOL), "protocol hash")
+        proto = json.loads(frozen)
+        R.need(R.sha(Path(__file__)) == proto["evaluation"]["script_sha256"]["r7/analyze_conf2.py"], "analyzer changed")
     arms = {k: tuple(v) for k, v in proto["evaluation"]["arms"].items()}
     m1 = m1_thresholds([O / r for r in proto["evaluation"]["m1_roots"]])
     splits = sorted(p.name for p in (O / proto["evaluation"]["score_root"]).glob("test_*__cal_*"))
-    R.need(len(splits) == 90 and all((O / proto["evaluation"]["score_root"] / s / "DONE").exists() for s in splits),
+    R.need(len(splits) == a.splits and all((O / proto["evaluation"]["score_root"] / s / "DONE").exists() for s in splits),
            "not all 90 splits scored")
     ext_store = defaultdict(list)
     rows = []
@@ -177,7 +187,7 @@ def main():
     sf = proto["safety"]
     diffs = []
     for pop in sf["populations"]:
-        for tgt in TARGETS:
+        for tgt in sf["targets"]:
             a_ = np.mean(np.stack(ext_store[(pop, sf["arm"], tgt, "M1_1")]), axis=0)
             b_ = np.mean(np.stack(ext_store[(pop, sf["reference"], tgt, "M1_1")]), axis=0)
             diffs.append((pop, tgt, a_ - b_))

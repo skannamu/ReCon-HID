@@ -52,21 +52,30 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--split", required=True)
     ap.add_argument("--out", required=True)
-    ap.add_argument("--protocol-sha256", required=True)
+    ap.add_argument("--protocol-sha256", default="")
+    ap.add_argument("--selftest-protocol", default="",
+                    help="pipeline test only: untagged protocol whose A_conf2 = already-inspected A_conf/A_final windows")
     a = ap.parse_args()
     t0 = time.monotonic()
-    R.need(not git("status", "--porcelain").strip(), "repository dirty")
-    R.need(TAG in git("tag", "--list", TAG).split(), f"tag {TAG} missing")
-    frozen = git("show", f"{TAG}:protocols/{PROTOCOL.name}")
-    R.need(hashlib.sha256(frozen.encode()).hexdigest() == R.sha(PROTOCOL) == a.protocol_sha256, "protocol hash")
-    proto = json.loads(frozen)
-    R.need(proto["status"] == "frozen", "protocol not frozen")
-    R.need(R.sha(Path(__file__)) == proto["evaluation"]["script_sha256"]["r7/score_conf2.py"], "scorer changed")
-    mlist = CODE_ROOT / proto["evaluation"]["model_list"]
-    R.need(R.sha(mlist) == proto["evaluation"]["model_list_sha256"], "model list changed")
-    model_sha = json.loads(mlist.read_text())
-    man = json.loads((O / proto["a_conf2"]["manifest"]).read_text())
-    R.need(man["protocol_sha256"] == R.sha(PROTOCOL), "A_conf2 generated under another protocol")
+    selftest = bool(a.selftest_protocol)
+    if selftest:
+        proto = json.loads(Path(a.selftest_protocol).read_text())
+        R.need(proto["status"] == "selftest", "selftest protocol")
+        model_sha = None
+        man = json.loads((O / proto["a_conf2"]["manifest"]).read_text())
+    else:
+        R.need(not git("status", "--porcelain").strip(), "repository dirty")
+        R.need(TAG in git("tag", "--list", TAG).split(), f"tag {TAG} missing")
+        frozen = git("show", f"{TAG}:protocols/{PROTOCOL.name}")
+        R.need(hashlib.sha256(frozen.encode()).hexdigest() == R.sha(PROTOCOL) == a.protocol_sha256, "protocol hash")
+        proto = json.loads(frozen)
+        R.need(proto["status"] == "frozen", "protocol not frozen")
+        R.need(R.sha(Path(__file__)) == proto["evaluation"]["script_sha256"]["r7/score_conf2.py"], "scorer changed")
+        mlist = CODE_ROOT / proto["evaluation"]["model_list"]
+        R.need(R.sha(mlist) == proto["evaluation"]["model_list_sha256"], "model list changed")
+        model_sha = json.loads(mlist.read_text())
+        man = json.loads((O / proto["a_conf2"]["manifest"]).read_text())
+        R.need(man["protocol_sha256"] == R.sha(PROTOCOL), "A_conf2 generated under another protocol")
     out = Path(a.out).resolve() / a.split
     R.need(R.within(out, O), "out outside V2 root")
     R.need(not (out / "DONE").exists(), "split already scored: the confirmatory evaluation runs once")
@@ -87,7 +96,9 @@ def main():
         meta[name + "_session"] = np.array([s.session_id for s in ds])
         meta[name + "_scenario"] = np.array([s.scenario for s in ds])
         meta[name + "_window_id"] = np.array([s.window_id for s in ds])
-    for name, mpath in (("AALTO", O / "R3_AALTO/EVAL_NORMAL_MANIFEST.jsonl"), ("SBU", O / "D2_EXT_NORMAL/SBU_MANIFEST.jsonl")):
+    ext = (("AALTO", O / "D2_EXT_NORMAL/SBU_MANIFEST.jsonl"), ("SBU", O / "D2_EXT_NORMAL/SBU_MANIFEST.jsonl")) if selftest else \
+        (("AALTO", O / "R3_AALTO/EVAL_NORMAL_MANIFEST.jsonl"), ("SBU", O / "D2_EXT_NORMAL/SBU_MANIFEST.jsonl"))
+    for name, mpath in ext:  # selftest never reads Aalto EVAL_NORMAL (SBU stands in)
         recs = [json.loads(l) for l in mpath.read_text().splitlines() if l.strip()]
         recs = [r for r in recs if not r["excluded"]]
         R.need(all(R.sha(Path(r["window_path"])) == r["window_sha256"] for r in recs), f"{name} window hash")
@@ -107,7 +118,8 @@ def main():
                 cdir = root / a.split / bdir / tgt / f"seed{SEED}"
                 mpath = cdir / "model.joblib"
                 rel = str(mpath.relative_to(O))
-                R.need(R.sha(mpath) == model_sha[rel], f"model hash {rel}")
+                if not selftest:
+                    R.need(R.sha(mpath) == model_sha[rel], f"model hash {rel}")
                 model = joblib.load(mpath)
                 if tgt == "random_forest":
                     model.n_jobs = 1
@@ -120,8 +132,8 @@ def main():
                 dst.mkdir(parents=True, exist_ok=True)
                 np.savez_compressed(dst / "scores_conf2.npz", **res)
                 rows.append(dict(root=root_rel, bank=bdir, target=tgt, model_sha256=R.sha(mpath)))
-    R.atomic_json(out / "RECEIPT.json", dict(split=a.split, git_head=git("rev-parse", "HEAD").strip(),
-                                             protocol_sha256=R.sha(PROTOCOL), scorer_sha256=R.sha(Path(__file__)),
+    R.atomic_json(out / "RECEIPT.json", dict(split=a.split, git_head=git("rev-parse", "HEAD").strip(), selftest=selftest,
+                                             protocol_sha256=None if selftest else R.sha(PROTOCOL), scorer_sha256=R.sha(Path(__file__)),
                                              rows=rows, seconds=round(time.monotonic() - t0, 1), finished=R.now_iso()))
     R.atomic_write_text(out / "DONE", R.now_iso() + "\n")
     print("DONE", a.split, len(rows), round(time.monotonic() - t0, 1), flush=True)
