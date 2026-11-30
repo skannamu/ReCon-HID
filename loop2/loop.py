@@ -88,7 +88,7 @@ def main():
     def gen_pool_ext(tag, k, parents):
         g = gen_cfg[k]
         seed, generation = int(g["seed"]), int(g["generation"])
-        root = out / f"pool_{tag}_{k:02d}"
+        root = out / f"pool_{a.config}_{tag}_{k:02d}"
         R.need(not root.exists(), "pool exists " + str(root))
         rng = np.random.default_rng(seed)
         entries = []
@@ -131,9 +131,10 @@ def main():
 
     def gen_pool_old(tag, k, parents):
         g = gen_cfg[k]
-        pp = out / f"parents_{tag}_{k:02d}.jsonl"
+        pp = out / f"parents_{a.config}_{tag}_{k:02d}.jsonl"
         pp.write_text("".join(json.dumps({x: v for x, v in e.items()}) + "\n" for e in parents))
-        root = out / f"pool_{tag}_{k:02d}"
+        root = out / f"pool_{a.config}_{tag}_{k:02d}"
+        R.need(not root.exists(), "pool exists " + str(root))
         info_ = generate_raw_attack_pool(
             output_root=root, round_name=f"V2{tag}_A{k}",
             config=RawAttackGenerationConfig(candidates=int(g["candidates"]),
