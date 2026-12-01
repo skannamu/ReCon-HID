@@ -14,7 +14,7 @@ of public datasets (see [What is not included](#what-is-not-included)).
 
 ## Highlights
 - Defender feedback evolves raw-event HID injection policies into training banks
-- Guided banks resist in-space attacks; tool timing slowed to human speed evades all
+- Guided banks resist in-space search; covering injector controls halves tool evasion
 - Two hash-frozen confirmatory tests on newly generated attack sets
 - Held-out generator families overstate detector generalisation (pAUC 97 vs 67-69)
 - Human-like timing and hourly false alarms bound timing-only detection
@@ -34,6 +34,7 @@ of public datasets (see [What is not included](#what-is-not-included)).
 | `r3/` | Aalto data roles and preparation |
 | `r9/`, `prox/`, `c2/` | Summaries and supplementary analyses |
 | `r10/` | Pre-submission analyses: outside-optimiser attacker (E4), simple timing rules, statistical decompositions |
+| `r11/` | Second pre-submission analyses: loop with an injector-tool family, layered detectors under E4, false-alarm intervals |
 | `protocols/` | Frozen designs and protocols, model hash lists, freeze tools |
 | `results/` | Aggregated result tables (participant- and split-level; no window-level data) |
 
@@ -46,7 +47,7 @@ Result directories follow the paper:
 - Corpus null: `R9B_CORPUS_NULL`.
 - Operational metrics: `R1_*`.
 - Detectors without attack data: `R2_*`.
-- Pre-submission analyses: `R10_E4` (outside optimiser), `R10_RULES*` (timing rules), `R10_STATS`, `R10_PRESUB`, `R10_PERSIST_*` (longer alarm rules).
+- Pre-submission analyses: `R10_E4` (outside optimiser), `R10_RULES*` (timing rules), `R10_STATS`, `R10_PRESUB`, `R10_PERSIST_*` (longer alarm rules), `R11_TOOL` (tool-covered loop and layered detectors under E4, ten designated splits), `R11_X8` (false-alarm intervals, 0.1% operating point).
 
 `results/MANIFEST_SHA256.json` lists the SHA-256 of every result file.
 
