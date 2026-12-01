@@ -14,7 +14,7 @@ of public datasets (see [What is not included](#what-is-not-included)).
 
 ## Highlights
 - Defender feedback evolves raw-event HID injection policies into training banks
-- Guided banks resist in-space search; covering injector controls halves tool evasion
+- Guided banks resist in-space search; post hoc, covering tool controls halves evasion
 - Two hash-frozen confirmatory tests on newly generated attack sets
 - Held-out generator families overstate detector generalisation (pAUC 97 vs 67-69)
 - Human-like timing and hourly false alarms bound timing-only detection
@@ -47,7 +47,7 @@ Result directories follow the paper:
 - Corpus null: `R9B_CORPUS_NULL`.
 - Operational metrics: `R1_*`.
 - Detectors without attack data: `R2_*`.
-- Pre-submission analyses: `R10_E4` (outside optimiser), `R10_RULES*` (timing rules), `R10_STATS`, `R10_PRESUB`, `R10_PERSIST_*` (longer alarm rules), `R11_TOOL` (tool-covered loop and layered detectors under E4, ten designated splits), `R11_X8` (false-alarm intervals, 0.1% operating point).
+- Pre-submission analyses: `R10_E4` (outside optimiser), `R10_RULES*` (timing rules), `R10_STATS`, `R10_PRESUB`, `R10_PERSIST_*` (longer alarm rules), `R11_TOOL` (tool-covered loop and layered detectors under E4, ten designated splits), `R11_X8` (false-alarm intervals, 0.1% operating point), `R11_X9` (two-level bootstrap, inference cost).
 
 `results/MANIFEST_SHA256.json` lists the SHA-256 of every result file.
 

@@ -1,0 +1,22 @@
+{
+ "windows_per_session": 175,
+ "extract_ms_per_window": 0.9761756711772509,
+ "rq2__recon_hid|random_forest|ms_per_window_single": 8.856160481061254,
+ "rq2__recon_hid|random_forest|ms_per_window_batch": 0.0664888003042766,
+ "rq2__recon_hid|random_forest|model_mb": 2.031304,
+ "rq2__recon_hid|xgboost|ms_per_window_single": 0.2357487061194011,
+ "rq2__recon_hid|xgboost|ms_per_window_batch": 0.004780723580292292,
+ "rq2__recon_hid|xgboost|model_mb": 0.106593,
+ "rq2__recon_hid|mlp|ms_per_window_single": 0.09179751787866865,
+ "rq2__recon_hid|mlp|ms_per_window_batch": 0.004988312721252441,
+ "rq2__recon_hid|mlp|model_mb": 2.161179,
+ "spec__STAT960|random_forest|ms_per_window_single": 8.847239576280117,
+ "spec__STAT960|random_forest|ms_per_window_batch": 0.07175787218979426,
+ "spec__STAT960|random_forest|model_mb": 5.388151,
+ "spec__STAT960|xgboost|ms_per_window_single": 0.24490275021110264,
+ "spec__STAT960|xgboost|ms_per_window_batch": 0.005585732204573495,
+ "spec__STAT960|xgboost|model_mb": 0.221204,
+ "spec__STAT960|mlp|ms_per_window_single": 0.09131064372403282,
+ "spec__STAT960|mlp|ms_per_window_batch": 0.004975316779954092,
+ "spec__STAT960|mlp|model_mb": 2.178252
+}
