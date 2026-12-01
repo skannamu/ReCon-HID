@@ -14,9 +14,9 @@ of public datasets (see [What is not included](#what-is-not-included)).
 
 ## Highlights
 - Defender feedback evolves raw-event HID injection policies into training banks
-- Evolved banks resist zero-query transfer attacks far better than normal-fitted ones
+- Guided banks resist in-space attacks; tool timing slowed to human speed evades all
 - Two hash-frozen confirmatory tests on newly generated attack sets
-- Commodity-injector timing is detected almost perfectly with every learner
+- Held-out generator families overstate detector generalisation (pAUC 97 vs 67-69)
 - Human-like timing and hourly false alarms bound timing-only detection
 
 ## Layout
@@ -33,6 +33,7 @@ of public datasets (see [What is not included](#what-is-not-included)).
 | `r2/` | Detectors that need no attack data |
 | `r3/` | Aalto data roles and preparation |
 | `r9/`, `prox/`, `c2/` | Summaries and supplementary analyses |
+| `r10/` | Pre-submission analyses: outside-optimiser attacker (E4), simple timing rules, statistical decompositions |
 | `protocols/` | Frozen designs and protocols, model hash lists, freeze tools |
 | `results/` | Aggregated result tables (participant- and split-level; no window-level data) |
 
@@ -45,6 +46,7 @@ Result directories follow the paper:
 - Corpus null: `R9B_CORPUS_NULL`.
 - Operational metrics: `R1_*`.
 - Detectors without attack data: `R2_*`.
+- Pre-submission analyses: `R10_E4` (outside optimiser), `R10_RULES*` (timing rules), `R10_STATS`, `R10_PRESUB`, `R10_PERSIST_*` (longer alarm rules).
 
 `results/MANIFEST_SHA256.json` lists the SHA-256 of every result file.
 
