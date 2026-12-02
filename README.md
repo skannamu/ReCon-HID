@@ -34,6 +34,7 @@ of public datasets (see [What is not included](#what-is-not-included)).
 | `r3/` | Aalto data roles and preparation |
 | `r9/`, `prox/`, `c2/` | Summaries and supplementary analyses |
 | `r10/` | Pre-submission analyses: outside-optimiser attacker (E4), simple timing rules, statistical decompositions |
+| `r9b/` | R9b reruns with score saving and their analyses (matched FPR, corpus null, tool dose); verbatim copies of the scripts that produced the published R9B results |
 | `r11/` | Second pre-submission analyses: loop with an injector-tool family, layered detectors under E4, false-alarm intervals |
 | `protocols/` | Frozen designs and protocols, model hash lists, freeze tools |
 | `results/` | Aggregated result tables (participant- and split-level; no window-level data) |
