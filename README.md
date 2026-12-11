@@ -36,6 +36,7 @@ of public datasets (see [What is not included](#what-is-not-included)).
 | `r10/` | Pre-submission analyses: outside-optimiser attacker (E4), simple timing rules, statistical decompositions |
 | `r9b/` | R9b reruns with score saving and their analyses (matched FPR, corpus null, tool dose); verbatim copies of the scripts that produced the published R9B results |
 | `r11/` | Second pre-submission analyses: loop with an injector-tool family, layered detectors under E4, false-alarm intervals |
+| `r12/` | Physical timing replay (post hoc, design frozen before collection): E4 distribution recovery, replay kit builder, intake of the lab bundle, digital twins, scoring and analysis |
 | `protocols/` | Frozen designs and protocols, model hash lists, freeze tools |
 | `results/` | Aggregated result tables (participant- and split-level; no window-level data) |
 
@@ -49,6 +50,7 @@ Result directories follow the paper:
 - Operational metrics: `R1_*`.
 - Detectors without attack data: `R2_*`.
 - Pre-submission analyses: `R10_E4` (outside optimiser), `R10_RULES*` (timing rules), `R10_STATS`, `R10_PRESUB`, `R10_PERSIST_*` (longer alarm rules), `R11_TOOL` (tool-covered loop and layered detectors under E4, ten designated splits), `R11_X8` (false-alarm intervals, 0.1% operating point), `R11_X9` (two-level bootstrap, inference cost).
+- Physical timing replay: `R12` (intake summary, timing fidelity, detection, evasion and decision-rule verdicts; the captured keystrokes are not included).
 
 `results/MANIFEST_SHA256.json` lists the SHA-256 of every result file.
 

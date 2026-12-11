@@ -1,0 +1,55 @@
+{
+  "R1": {
+    "combos": 30,
+    "over_5pp": [],
+    "passed": true,
+    "worst": {
+      "bank": "STAT960",
+      "ci_hi": 4.1269841269841265,
+      "ci_lo": 0.6349206349206347,
+      "diff_phys_twin": 1.9444444444444449,
+      "learner": "mlp"
+    }
+  },
+  "R2": {
+    "ci": [
+      0.0,
+      0.0
+    ],
+    "diff": 0.0,
+    "narrow_claim": false,
+    "phys": 100.0,
+    "twin": 100.0
+  },
+  "R3": {
+    "E_GG": {
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diff": 0.0,
+      "phys": 95.0,
+      "twin": 95.0,
+      "within_10pp": true
+    },
+    "E_TG": {
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diff": 0.0,
+      "phys": 75.0,
+      "twin": 75.0,
+      "within_10pp": true
+    }
+  },
+  "analyzer_sha256": "cd389fc6dc85d3f92ff2eadf0fb2f78b138275813c541f721ff1cd4f619e7f1a",
+  "bootstrap": {
+    "B": 10000,
+    "seed": 20261211
+  },
+  "finished": "2026-12-11T06:27:14.706710+00:00",
+  "sessions_valid": 68,
+  "splits": 90,
+  "t_sessions": 28
+}

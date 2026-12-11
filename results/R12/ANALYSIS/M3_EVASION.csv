@@ -1,0 +1,3 @@
+arm,target,sessions,phys,twin,twin4,diff_phys_twin,ci_lo,ci_hi,discordant_phys_only,discordant_twin_only
+E_GG,GG/random_forest,20,95.0,95.0,95.0,0.0,0.0,0.0,0,0
+E_TG,T_G/random_forest,20,75.0,75.0,75.0,0.0,0.0,0.0,0,0

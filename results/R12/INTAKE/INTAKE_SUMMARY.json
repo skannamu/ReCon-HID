@@ -1,0 +1,24 @@
+{
+  "attempts_total": 69,
+  "converter_sha256": "ebdceb186deb55ec98c47b2f4690ef34fc82b890025aec047226c78a1c96e817",
+  "elf_sha256": "224193a00fed1aed2e20c61a0dad49c30e48744d146b1867957d6e9109ebcac3",
+  "failed_attempts": [
+    {
+      "attempt": "1",
+      "reason": "device: ABORTED,8,13,294803333,DROPPED=0",
+      "session_code": "R12_EGG_p003_s1",
+      "status": "FAIL"
+    }
+  ],
+  "finished": "2026-12-11T06:07:51.377667+00:00",
+  "intake_sha256": "d0667bf06ee35f3d97ed93636a01304f5c12595ea24bdbdb4baaf8b003f61cea",
+  "keys_csv_sha256": "e5bab8d34742b9291dc9505307e7db797d5eb7ebc9656fc33f8feb1353299aee",
+  "runner_sha256": "e5d62ca92b0af98f44805c994307541c7d8fadec9eb77233c1e23fc3bce90d80",
+  "sessions_invalid": [],
+  "sessions_missing": [],
+  "sessions_valid": 68,
+  "uf2_made_by": "elf2uf2_rp2350.py",
+  "uf2_sha256": "e9ef11ea898f99f4c488d7a95c139de72d7441bcb8c4629db449fbf9f44b461f",
+  "upload": "R12_UPLOAD_20261211T045434Z.zip",
+  "upload_sha256": "22d15598d051c9389554b7a683107fa54ff8df35fd870dc11ddcc04859bf3c4c"
+}
