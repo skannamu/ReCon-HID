@@ -14,10 +14,10 @@ of public datasets (see [What is not included](#what-is-not-included)).
 
 ## Highlights
 - Defender feedback evolves raw-event HID injection policies into training banks
-- Guided banks resist in-space search; post hoc, covering tool controls halves evasion
-- Two hash-frozen confirmatory tests on newly generated attack sets
-- Held-out generator families overstate detector generalisation (pAUC 97 vs 67-69)
-- Human-like timing and hourly false alarms bound timing-only detection
+- In the generator's space, guided parents cut transfer evasion (13-17% vs 24-37%)
+- Injector timing tuned to human speed evades every detector in most sessions
+- Frozen test: held-out generator families overstate generalisation (pAUC 97 vs 67-69)
+- Human-like timing and 4-12 false alarms per hour bound timing-only detection
 
 ## Layout
 | Path | Contents |
@@ -36,7 +36,7 @@ of public datasets (see [What is not included](#what-is-not-included)).
 | `r10/` | Pre-submission analyses: outside-optimiser attacker (E4), simple timing rules, statistical decompositions |
 | `r9b/` | R9b reruns with score saving and their analyses (matched FPR, corpus null, tool dose); verbatim copies of the scripts that produced the published R9B results |
 | `r11/` | Second pre-submission analyses: loop with an injector-tool family, layered detectors under E4, false-alarm intervals |
-| `r12/` | Physical timing replay (post hoc, design frozen before collection): E4 distribution recovery, replay kit builder, intake of the lab bundle, digital twins, scoring and analysis |
+| `r12/` | Physical schedule replay (post hoc, design frozen before collection): E4 distribution recovery, replay kit builder, intake of the lab bundle, digital twins, scoring and analysis |
 | `protocols/` | Frozen designs and protocols, model hash lists, freeze tools |
 | `results/` | Aggregated result tables (participant- and split-level; no window-level data) |
 
@@ -50,7 +50,7 @@ Result directories follow the paper:
 - Operational metrics: `R1_*`.
 - Detectors without attack data: `R2_*`.
 - Pre-submission analyses: `R10_E4` (outside optimiser), `R10_RULES*` (timing rules), `R10_STATS`, `R10_PRESUB`, `R10_PERSIST_*` (longer alarm rules), `R11_TOOL` (tool-covered loop and layered detectors under E4, ten designated splits), `R11_X8` (false-alarm intervals, 0.1% operating point), `R11_X9` (two-level bootstrap, inference cost).
-- Physical timing replay: `R12` (intake summary, timing fidelity, detection, evasion and decision-rule verdicts; the captured keystrokes are not included).
+- Physical schedule replay: `R12` (commanded schedules in `R12/KIT`, device-sent and host-captured key times of the 68 sessions in `R12/INTAKE`, timing fidelity, detection, evasion and decision-rule verdicts; letters a-z typed by the device, no participant data).
 
 `results/MANIFEST_SHA256.json` lists the SHA-256 of every result file.
 
